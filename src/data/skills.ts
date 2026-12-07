@@ -23,6 +23,6 @@ export const skillCards: SkillCard[] = [
     title: "Currently Learning",
     icon: "book",
     summary:
-      "Learning basic C++ and basic Java, and practising Docker and Linux.",
+      "Studying Computer Science part-time at MSU and getting hands-on practice with Docker.",
   },
 ];

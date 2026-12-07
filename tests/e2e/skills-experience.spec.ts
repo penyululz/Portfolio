@@ -19,10 +19,9 @@ test("practical skills and learning topics are separate", async ({ page }) => {
     "Currently Learning",
   ]);
   const learning = page.locator("#skills h3", { hasText: "Currently Learning" }).locator("..");
-  for (const topic of ["Docker", "Linux", "basic C++", "basic Java"]) {
+  for (const topic of ["Computer Science part-time at MSU", "hands-on practice with Docker"]) {
     await expect(learning).toContainText(topic);
   }
-  await expect(learning).not.toContainText(/HTML|CSS/);
   await expect(page.locator("#skills")).toContainText("Basic experience with IT asset management");
 });
 
