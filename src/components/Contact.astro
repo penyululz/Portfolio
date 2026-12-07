@@ -19,8 +19,7 @@ const contactLink =
           <SectionHeading
             lead="CONTACT"
             accent="ME"
-            stacked
-            copy="Get in touch about computer hardware, customer and technical support, or teaching and training."
+            copy={`I'm based in ${profile.location}. Get in touch about computer hardware, customer and technical support, or teaching and training.`}
           />
         </div>
 
@@ -30,7 +29,6 @@ const contactLink =
               <Mail class="size-5 shrink-0 text-emerald-800 dark:text-emerald-400" aria-hidden="true" />
               Email and phone
             </h3>
-            <p class="mt-1 text-sm">{profile.location}</p>
             <div class="mt-2 flex flex-wrap items-start gap-x-4">
               <a href={`mailto:${profile.email}`} class={contactLink}>{emailName}@<wbr />{emailHost}</a>
               <a href={tel} class={contactLink}>{profile.phone}</a>

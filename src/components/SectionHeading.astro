@@ -2,24 +2,16 @@
 interface Props {
   lead: string;
   accent: string;
-  size?: "xl" | "lg";
   copy?: string;
-  stacked?: boolean;
   class?: string;
 }
 
-const { lead, accent, size = "lg", copy, stacked = false, class: className } = Astro.props;
-
-const sizeClass = {
-  xl: "text-[clamp(2rem,4.5vw,3.5rem)]",
-  lg: "text-[clamp(1.75rem,4vw,3rem)]",
-}[size];
+const { lead, accent, copy, class: className } = Astro.props;
 ---
 
 <div class:list={["flex min-w-0 flex-col items-start gap-4", className]}>
-  <h2 class:list={["display-title text-zinc-950 dark:text-white", sizeClass]}>
-    {lead}{stacked ? <br /> : " "}<span class="text-emerald-700 dark:text-emerald-400">{accent}</span>
+  <h2 class="display-title text-[clamp(1.75rem,4vw,3rem)] text-zinc-950 dark:text-white">
+    {lead} <span class="text-emerald-700 dark:text-emerald-400">{accent}</span>
   </h2>
-  {stacked && <span aria-hidden="true" class="h-1 w-16 bg-emerald-500"></span>}
   {copy && <p class="max-w-[65ch] text-base leading-relaxed text-zinc-800 sm:text-lg dark:text-zinc-200">{copy}</p>}
 </div>

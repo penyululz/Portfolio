@@ -8,10 +8,16 @@ export type Period = { start: YearMonth } & (
 );
 
 export type RoleKind = "teaching" | "it";
+export interface Organization {
+  name: string;
+  logo?: ImageMetadata;
+}
+
 export interface Role {
   id: string;
   title: string;
-  org: string;
+  org: Organization;
+  client?: Organization & { location: string; service: string };
   period: Period;
   kind: RoleKind;
   highlights: string[];
@@ -25,7 +31,6 @@ export interface Credential {
   date?: DayDate;
   dateEnd?: DayDate;
   kind: "course" | "badge" | "accreditation";
-  badge?: { src: ImageMetadata; alt: string };
   credentialId?: string;
   note?: string;
 }

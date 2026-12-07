@@ -1,0 +1,29 @@
+---
+import { Image } from "astro:assets";
+import type { Organization } from "../data/types";
+
+interface Props {
+  organization: Organization;
+  label?: string;
+}
+
+const { organization, label } = Astro.props;
+---
+
+<div class="flex min-w-0 items-center gap-3">
+  {organization.logo && (
+    <Image
+      src={organization.logo}
+      width={192}
+      format="webp"
+      alt=""
+      loading="lazy"
+      class="h-12 w-24 shrink-0 rounded-control bg-white object-contain p-1"
+    />
+  )}
+  <div class="min-w-0 [overflow-wrap:anywhere]">
+    {label && <p class="text-sm text-zinc-700 dark:text-zinc-300">{label}</p>}
+    <p class="font-semibold text-zinc-800 dark:text-zinc-200">{organization.name}</p>
+    <slot />
+  </div>
+</div>

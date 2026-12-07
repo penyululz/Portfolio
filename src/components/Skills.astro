@@ -1,6 +1,5 @@
 ---
 import { BookOpen, Headset, Network, Presentation, Wrench } from "@lucide/astro";
-import SkillMarquee from "./SkillMarquee.astro";
 import SectionHeading from "./SectionHeading.astro";
 import { skillCards } from "../data/skills";
 import type { SkillIcon } from "../data/types";
@@ -15,7 +14,6 @@ const icons: Record<SkillIcon, typeof Wrench> = {
 ---
 
 <section id="skills" class="section overflow-x-clip">
-  <SkillMarquee />
   <div class="site-container">
     <SectionHeading
       lead="SKILLS"
@@ -29,7 +27,10 @@ const icons: Record<SkillIcon, typeof Wrench> = {
           const Icon = icons[skill.icon];
           return (
             <div
-              class="min-w-0 rounded-card border border-zinc-200 bg-white p-4 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900"
+              class:list={[
+                "min-w-0 rounded-card border border-zinc-200 bg-white p-4 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900",
+                skill.icon === "book" && "md:col-span-2",
+              ]}
             >
               <Icon
                 class="mb-3 h-6 w-6 text-emerald-800 dark:text-emerald-400"

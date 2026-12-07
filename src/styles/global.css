@@ -102,7 +102,7 @@
   .section {
     position: relative;
     padding-block: 3rem;
-    scroll-margin-top: 4rem;
+    scroll-margin-top: calc(44px + 2rem + 4px);
     @variant lg {
       padding-block: 4rem;
     }

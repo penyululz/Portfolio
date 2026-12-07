@@ -1,30 +1,38 @@
 import type { Role } from "./types";
+import ttcLogo from "../assets/organizations/tech-terrain-college.png";
+import allItLogo from "../assets/organizations/all-it-hypermarket.png";
+import microbumiLogo from "../assets/organizations/microbumi.png";
+import texasInstrumentsLogo from "../assets/organizations/texas-instruments.png";
+import edenLogo from "../assets/organizations/eden-hafiz-group.png";
 
-export const LECTURER_HIGHLIGHTS = [
-  "Planned and taught lectures and tutorials.",
-  "Designed and marked assignments, practical projects, and exams.",
-  "Guided students through coursework.",
-  "Worked with colleagues to improve teaching materials and lessons.",
-  "Helped with department projects and academic events.",
-];
+const ttc = { name: "Tech Terrain College", logo: ttcLogo };
 
 export const roles: Role[] = [
   {
     id: "ttc-ft",
     title: "Contract Lecturer",
-    org: "Tech Terrain College",
+    org: ttc,
     period: {
       start: { year: 2026, month: 7 },
       end: "present",
       contractEnd: { year: 2027, month: 6, day: 30 },
     },
     kind: "teaching",
-    highlights: LECTURER_HIGHLIGHTS,
+    highlights: [
+      "Plan technical lessons and practical exercises.",
+      "Design and mark assignments, practical projects, and exams.",
+    ],
   },
   {
     id: "microbumi",
     title: "Technical Specialist",
-    org: "Microbumi Systems and Services (Texas Instruments, Melaka)",
+    org: { name: "Microbumi Systems & Services", logo: microbumiLogo },
+    client: {
+      name: "Texas Instruments",
+      logo: texasInstrumentsLogo,
+      location: "Melaka",
+      service: "Level 1 IT support",
+    },
     period: { start: { year: 2025, month: 6 }, end: { year: 2025, month: 10 } },
     kind: "it",
     highlights: [
@@ -37,7 +45,7 @@ export const roles: Role[] = [
   {
     id: "satusky",
     title: "DevOps / Web Support",
-    org: "SatuSky",
+    org: { name: "SatuSky" },
     period: { start: { year: 2024, month: 10 }, end: { year: 2024, month: 12 } },
     kind: "it",
     highlights: [
@@ -47,15 +55,18 @@ export const roles: Role[] = [
   {
     id: "ttc-pt",
     title: "Part-Time Lecturer",
-    org: "Tech Terrain College",
+    org: ttc,
     period: { start: { year: 2024, month: 1 }, end: { year: 2025, month: 12 } },
     kind: "teaching",
-    highlights: LECTURER_HIGHLIGHTS,
+    highlights: [
+      "Taught lectures and tutorials on a part-time schedule.",
+      "Guided students through coursework and helped with academic events.",
+    ],
   },
   {
     id: "allit",
     title: "Technical Customer Service",
-    org: "ALL IT Hypermarket",
+    org: { name: "ALL IT Hypermarket", logo: allItLogo },
     period: { start: { year: 2023, month: 1 }, end: { year: 2024, month: 9 } },
     kind: "it",
     highlights: [
@@ -66,7 +77,7 @@ export const roles: Role[] = [
   {
     id: "eden",
     title: "Computer Technician",
-    org: "Eden Hafiz Group",
+    org: { name: "Eden Hafiz Group", logo: edenLogo },
     period: { start: { year: 2022 }, end: { year: 2023 } },
     kind: "it",
     highlights: [
@@ -77,7 +88,7 @@ export const roles: Role[] = [
   {
     id: "kakmira",
     title: "Computer Technician",
-    org: "Kak Mira Komputer",
+    org: { name: "Kak Mira Komputer" },
     period: { start: { year: 2021 }, end: { year: 2022 } },
     kind: "it",
     highlights: [

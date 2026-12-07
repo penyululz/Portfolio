@@ -1,6 +1,4 @@
 import type { Credential } from "./types";
-import innovatorBadge from "../assets/badges/wayground-pd-innovator.png";
-import gameChangerBadge from "../assets/badges/wayground-game-changer.png";
 
 const AIHQ = "AIHQ Training and Consultancy";
 
@@ -18,7 +16,6 @@ export const credentials: Credential[] = [
     issuer: "Wayground",
     date: { year: 2026, month: 8, day: 18 },
     kind: "badge",
-    badge: { src: innovatorBadge, alt: "Wayground Professional Development Innovator badge" },
     note: "30 PD minutes",
   },
   {
@@ -27,7 +24,6 @@ export const credentials: Credential[] = [
     issuer: "Wayground",
     date: { year: 2026, month: 8, day: 18 },
     kind: "badge",
-    badge: { src: gameChangerBadge, alt: "Wayground Certified Game Changer badge" },
   },
   {
     id: "aihq-storytelling",
@@ -52,11 +48,4 @@ export const credentials: Credential[] = [
     dateEnd: { year: 2026, month: 7, day: 12 },
     kind: "accreditation",
   },
-];
-
-export const teachingCredentialIds = [
-  "wayground-innovator",
-  "wayground-game-changer",
-  "ciast-tm002",
-  "jpk-induction",
 ];

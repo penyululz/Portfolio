@@ -7,38 +7,37 @@ test.beforeEach(async ({ page }) => {
 test("teaching lists both lecturer roles", async ({ page }) => {
   const teaching = page.locator("#teaching");
   const contract = teaching.locator("[data-teaching-role]", { hasText: "Contract Lecturer" });
-  await expect(contract.getByText("Jul 2026 – 30 June 2027", { exact: true })).toBeVisible();
+  const contractDates = contract.getByText("Jul 2026 – Jun 2027", { exact: true });
+  await expect(contractDates).toBeVisible();
+  await expect(contractDates).toHaveAttribute("title", "Contract ends 30 Jun 2027");
   const partTime = teaching.locator("[data-teaching-role]", { hasText: "Part-Time Lecturer" });
   await expect(partTime).toContainText("Jan 2024 – Dec 2025");
-});
-
-test("teaching chips in order", async ({ page }) => {
-  await expect(page.locator("#teaching [data-credential] h4")).toHaveText([
-    "Professional Development Innovator",
-    "Certified Game Changer",
-    "TM002 Basic Training Methodology for Instructors",
-    "Kursus Induksi Personel Pentauliahan PP-PPD-PPB",
-  ]);
-});
-
-test("badges have alt text", async ({ page }) => {
-  await expect(page.locator('#credentials img[alt="Wayground Certified Game Changer badge"]')).toBeVisible();
+  await expect(teaching.locator("[data-teaching-role] img")).toHaveCount(2);
+  const contractBullets = await contract.locator("ul li").allTextContents();
+  const partTimeBullets = await partTime.locator("ul li").allTextContents();
+  expect(contractBullets.length).toBeGreaterThan(0);
+  expect(partTimeBullets.length).toBeGreaterThan(0);
+  expect(contractBullets.some((bullet) => partTimeBullets.includes(bullet))).toBe(false);
 });
 
 test("relevant credentials are listed newest first", async ({ page }) => {
   const cards = page.locator("#credentials [data-credential]");
   await expect(cards).toHaveCount(6);
+  await expect(page.locator("[data-credential]")).toHaveCount(6);
+  await expect(cards.locator("svg")).toHaveCount(6);
+  await expect(cards.locator("img")).toHaveCount(0);
   await expect(cards.first().locator("h3")).toHaveText("Cultivating Integrity in the Workplace");
   await expect(cards.first()).toContainText("HRD Corp e-LATiH");
-  await expect(cards.first().locator("time")).toHaveText("20 August 2026");
+  await expect(cards.first().locator("time")).toHaveText("20 Aug 2026");
   await expect(cards.last().locator("h3")).toHaveText("Kursus Induksi Personel Pentauliahan PP-PPD-PPB");
 });
 
 test("date range format", async ({ page }) => {
   const jpk = page.locator("#credentials [data-credential]", { hasText: "PP-PPD-PPB" });
-  await expect(jpk).toContainText("11–12 July 2026");
+  await expect(jpk).toContainText("11–12 Jul 2026");
+  await expect(jpk.getByText("PP-PPD-PPB", { exact: true })).toHaveCSS("white-space", "nowrap");
   const tm002 = page.locator("#credentials [data-credential]", { hasText: "TM002" });
-  await expect(tm002).toContainText("13–17 July 2026");
+  await expect(tm002).toContainText("13–17 Jul 2026");
 });
 
 test("education lists four items, MSU current", async ({ page }) => {

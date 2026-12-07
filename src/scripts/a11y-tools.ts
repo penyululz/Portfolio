@@ -80,6 +80,10 @@ if (toggle && panel) {
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !panel.hidden) setOpen(false, true);
   });
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!panel.hidden && target instanceof Element && !target.closest("[data-a11y-tools]")) setOpen(false);
+  });
 
   toggle.hidden = false;
   apply(settings, false);

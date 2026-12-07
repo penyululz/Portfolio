@@ -1,14 +1,15 @@
 ---
 import SectionHeading from "./SectionHeading.astro";
+import OrganizationIdentity from "./OrganizationIdentity.astro";
 import { roles } from "../data/experience";
 import { formatPeriod, sortRolesByStartDesc } from "../lib/period";
 
-const ordered = sortRolesByStartDesc(roles);
+const ordered = sortRolesByStartDesc(roles.filter((role) => role.kind !== "teaching"));
 ---
 
 <section id="experience" class="section">
   <div class="site-container">
-    <SectionHeading lead="WORK" accent="EXPERIENCE" class="mb-12 sm:mb-16" />
+    <SectionHeading lead="WORK" accent="EXPERIENCE" class="mb-8 sm:mb-12" />
 
     <div class="relative" data-timeline>
       <div aria-hidden="true" class="absolute top-0 bottom-0 left-[14px] w-[2px] bg-zinc-200 lg:left-1/2 lg:-translate-x-1/2 dark:bg-zinc-800"></div>
@@ -36,14 +37,18 @@ const ordered = sortRolesByStartDesc(roles);
                     <span class="date-badge">
                       {formatPeriod(role.period)}
                     </span>
-                    {role.kind === "teaching" && (
-                      <span class="inline-block rounded-control border border-zinc-300 bg-white px-2 py-1 text-sm leading-normal text-zinc-800 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200">
-                        Teaching
-                      </span>
-                    )}
                   </div>
                   <h3 class="mb-1 text-xl leading-tight font-semibold text-zinc-950 sm:text-2xl dark:text-white">{role.title}</h3>
-                  <p class="mb-4 text-base font-semibold text-zinc-800 dark:text-zinc-200">{role.org}</p>
+                  <div class="my-3 space-y-3">
+                    <OrganizationIdentity organization={role.org} label={role.client && "Employer"} />
+                    {role.client && (
+                      <OrganizationIdentity organization={role.client} label="Client site">
+                        <p class="text-sm text-zinc-700 dark:text-zinc-300">
+                          {role.client.service} in {role.client.location}
+                        </p>
+                      </OrganizationIdentity>
+                    )}
+                  </div>
                   <ul class="max-w-[65ch] space-y-2 text-left text-base leading-relaxed text-zinc-800 dark:text-zinc-200">
                     {role.highlights.map((h) => (
                       <li>{h}</li>

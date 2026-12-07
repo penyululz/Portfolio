@@ -6,6 +6,11 @@ test("desktop nav lists sections in order", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop", "desktop nav only");
   await page.goto("/");
   await expect(page.locator('header nav[aria-label="Primary"] a')).toHaveText(NAV_LABELS);
+  const controls = page.locator('header nav[aria-label="Primary"], header a[download]:visible, header button:visible');
+  for (const control of await controls.all()) {
+    await expect(control).toHaveCSS("height", "44px");
+    await expect(control).toHaveCSS("border-radius", "12px");
+  }
 });
 
 test("nav link scrolls to section", async ({ page }, testInfo) => {
@@ -17,6 +22,21 @@ test("nav link scrolls to section", async ({ page }, testInfo) => {
     await page.locator('header nav[aria-label="Primary"]').getByRole("link", { name: "Skills" }).click();
   }
   await expect(page.locator("#skills")).toBeInViewport();
+});
+
+test("section links clear the fixed header with larger text", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "mobile", "small-screen anchor offset");
+  await page.setViewportSize({ width: 375, height: 740 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() =>
+    localStorage.setItem("portfolio-accessibility-settings", JSON.stringify({ textScale: 1.3 })),
+  );
+  await page.goto("/#skills");
+  const clearance = await page.locator("#skills").evaluate((section) => {
+    const header = document.querySelector("header")!;
+    return section.getBoundingClientRect().top - header.getBoundingClientRect().bottom;
+  });
+  expect(clearance).toBeGreaterThanOrEqual(0);
 });
 
 test("resume link downloads the 2026 resume", async ({ page, request }, testInfo) => {

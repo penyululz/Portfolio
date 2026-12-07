@@ -1,6 +1,7 @@
 ---
 import { Download, Menu, Moon, Sun, X } from "@lucide/astro";
 import { profile } from "../data/profile";
+import AccessibilityTools from "./AccessibilityTools.astro";
 
 const navItems = [
   { label: "About", href: "/#about" },
@@ -11,26 +12,26 @@ const navItems = [
   { label: "Contact", href: "/#contact" },
 ];
 
-const iconButton = "tap-target action-neutral flex h-11 w-11 items-center justify-center rounded-control";
+const iconButton = "tap-target action-neutral flex size-[44px] items-center justify-center rounded-card";
 ---
 
-<header class="fixed inset-x-0 top-0 z-(--layer-header) pt-4">
-  <div class="site-container flex items-center justify-between">
-    <a href="/#home" class="tap-target action-muted flex items-center justify-center rounded-control p-1">
-      <img src="/brand/logo-light-compact.svg" alt="Faris Danial, home" class="h-8 w-auto dark:hidden" width="32" height="32" />
-      <img src="/brand/logo-dark-compact.svg" alt="Faris Danial, home" class="hidden h-8 w-auto dark:block" width="32" height="32" />
+<header class="fixed inset-x-0 top-0 z-(--layer-header) border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
+  <div class="site-container flex items-center gap-2 py-4 lg:gap-3">
+    <a href="/#home" class="tap-target action-muted flex size-[44px] shrink-0 items-center justify-center rounded-card">
+      <img src="/brand/logo-light-compact.svg" alt="Faris Danial, home" class="h-[32px] w-auto dark:hidden" width="32" height="32" />
+      <img src="/brand/logo-dark-compact.svg" alt="Faris Danial, home" class="hidden h-[32px] w-auto dark:block" width="32" height="32" />
     </a>
 
-    <div class="hidden items-center gap-3 lg:flex">
+    <div class="ml-auto hidden items-center gap-3 lg:flex">
       <nav
         aria-label="Primary"
-        class="flex items-center gap-1 rounded-panel border border-zinc-200 bg-white p-2 dark:border-zinc-800 dark:bg-zinc-950"
+        class="flex h-[44px] items-stretch gap-1 rounded-card border border-zinc-300 bg-white p-1 dark:border-zinc-700 dark:bg-zinc-950"
       >
         {
           navItems.map((item) => (
             <a
               href={item.href}
-              class="action-muted inline-flex items-center rounded-card px-2 py-2 text-sm xl:px-3"
+              class="action-muted inline-flex items-center rounded-control px-2 text-sm xl:px-3"
             >
               {item.label}
             </a>
@@ -41,7 +42,7 @@ const iconButton = "tap-target action-neutral flex h-11 w-11 items-center justif
       <a
         href={profile.resume.href}
         download={profile.resume.downloadName}
-        class="action-neutral tap-target inline-flex min-h-11 items-center gap-2 rounded-card px-4 py-2 text-sm font-semibold whitespace-nowrap"
+        class="action-neutral tap-target inline-flex h-[44px] items-center gap-2 rounded-card px-4 text-sm font-semibold whitespace-nowrap"
       >
         <Download class="h-4 w-4" aria-hidden="true" />
         Download resume
@@ -53,7 +54,7 @@ const iconButton = "tap-target action-neutral flex h-11 w-11 items-center justif
       </button>
     </div>
 
-    <div class="flex items-center gap-2 lg:hidden">
+    <div class="ml-auto flex items-center gap-2 lg:hidden">
       <button type="button" data-theme-toggle hidden aria-label="Toggle theme" class={iconButton}>
         <Moon class="h-5 w-5 dark:hidden" aria-hidden="true" />
         <Sun class="hidden h-5 w-5 dark:block" aria-hidden="true" />
@@ -73,9 +74,10 @@ const iconButton = "tap-target action-neutral flex h-11 w-11 items-center justif
         <X class="hidden h-5 w-5" aria-hidden="true" data-icon-close />
       </button>
     </div>
+    <AccessibilityTools />
   </div>
 
-  <div id="mobile-menu" hidden class="site-container pt-3 lg:hidden">
+  <div id="mobile-menu" hidden class="site-container pb-4 lg:hidden">
     <div
       class="mx-auto max-h-[calc(100dvh-6rem)] max-w-7xl overflow-y-auto rounded-panel border border-zinc-200 bg-white p-2 dark:border-zinc-800 dark:bg-zinc-950"
     >

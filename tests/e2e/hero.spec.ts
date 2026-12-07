@@ -12,6 +12,7 @@ test("eyebrow and tagline match profile", async ({ page }) => {
   const hero = page.locator("#home");
   await expect(hero).toContainText("Computer Hardware, IT Support & Teaching");
   await expect(hero).toContainText("I teach at Tech Terrain College.");
+  await expect(hero).not.toContainText(/\blab\b/i);
 });
 
 test("CTAs", async ({ page }) => {
@@ -49,9 +50,11 @@ test("hero wallpaper stays static on phones or with reduced motion", async ({ pa
   await expect(page.locator("[data-hero-video]")).not.toHaveAttribute("src", /.+/);
 });
 
-test("about shows MSU as ongoing", async ({ page }) => {
+test("the ongoing degree is listed once, under education", async ({ page }) => {
   await page.goto("/");
   const about = page.locator("#about");
-  await expect(about).toContainText("Bachelor in Computer Science");
-  await expect(about).toContainText("2025 – Present");
+  await expect(about).not.toContainText("Bachelor in Computer Science");
+  const degree = page.locator("#credentials [data-education] li").filter({ hasText: "Bachelor in Computer Science" });
+  await expect(degree).toHaveCount(1);
+  await expect(degree).toContainText("2025 – Present");
 });

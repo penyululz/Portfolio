@@ -2,10 +2,10 @@ import type { SkillCard } from "./types";
 
 export const skillCards: SkillCard[] = [
   {
-    title: "PC, Lab & Equipment Support",
+    title: "Computer Hardware & Setup",
     icon: "wrench",
     summary:
-      "Set up PCs and computer labs, install operating systems, and repair laptops and desktops. Basic experience with IT asset management.",
+      "Set up PCs for individuals and computer labs, install operating systems, and diagnose and repair laptops and desktops. Basic experience with IT asset management.",
   },
   {
     title: "CCTV & Networking",
@@ -28,6 +28,6 @@ export const skillCards: SkillCard[] = [
     title: "Currently Learning",
     icon: "book",
     summary:
-      "Studying Computer Science part-time at MSU and getting hands-on practice with Docker.",
+      "Getting hands-on practice with Docker.",
   },
 ];

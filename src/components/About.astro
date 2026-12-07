@@ -1,17 +1,15 @@
 ---
 import SectionHeading from "./SectionHeading.astro";
 import { profile } from "../data/profile";
-import { education } from "../data/education";
 
 const highlight = "hardware repair and IT support";
 const [before, after] = profile.about[0].split(highlight);
-const msu = education.find((item) => item.id === "msu");
 ---
 
 <section id="about" class="section">
   <div class="site-container">
     <div class="grid items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-16">
-      <SectionHeading lead="ABOUT" accent="ME" size="xl" stacked class="lg:col-span-5" />
+      <SectionHeading lead="ABOUT" accent="ME" class="lg:col-span-5" />
 
       <div class="min-w-0 space-y-4 lg:col-span-7">
         <p class="max-w-[65ch] text-lg leading-relaxed text-zinc-900 dark:text-zinc-100">
@@ -20,28 +18,6 @@ const msu = education.find((item) => item.id === "msu");
         <p class="max-w-[65ch] text-base leading-relaxed text-zinc-800 sm:text-lg dark:text-zinc-200">
           {profile.about[1]}
         </p>
-
-        <div class="mt-8">
-          {
-            msu && (
-              <div>
-                <h3 class="eyebrow mb-2">Education</h3>
-                <ul class="space-y-3 text-zinc-800 dark:text-zinc-300">
-                  <li class="flex items-start gap-3">
-                    <span aria-hidden="true" class="mt-2 h-2 w-2 shrink-0 bg-emerald-600 dark:bg-emerald-400" />
-                    <span>
-                      {msu.title}, {msu.institution}
-                    </span>
-                  </li>
-                  <li class="flex items-start gap-3">
-                    <span aria-hidden="true" class="mt-2 h-2 w-2 shrink-0 bg-zinc-500 dark:bg-zinc-400" />
-                    <span>{msu.status}</span>
-                  </li>
-                </ul>
-              </div>
-            )
-          }
-        </div>
       </div>
     </div>
   </div>

@@ -20,6 +20,11 @@ if (toggle && menu) {
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !menu.hidden) setOpen(false, true);
   });
+  document.addEventListener("click", (event) => {
+    if (!menu.hidden && event.target instanceof Element && event.target.closest("[data-a11y-tools]")) {
+      setOpen(false);
+    }
+  });
   window.matchMedia("(min-width: 1024px)").addEventListener("change", (event) => {
     if (event.matches) setOpen(false);
   });

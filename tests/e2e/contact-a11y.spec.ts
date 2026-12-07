@@ -92,22 +92,18 @@ test("focus stays in the panel when increase reaches its limit", async ({ page }
   await expect(page.getByRole("button", { name: "Decrease text" })).toBeFocused();
 });
 
-test("pause animations hides the moving skills text and persists", async ({ page }) => {
+test("pause animations stops decorative motion and persists", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  const marquee = page.locator(".skill-marquee");
-  await expect(marquee).toBeVisible();
   await openWidget(page);
   const pause = page.getByRole("button", { name: /Pause animations/ });
   await pause.click();
   await expect(pause).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("html")).toHaveClass(/\ba11y-no-motion\b/);
-  await expect(marquee).toBeHidden();
   await expect(pause).toHaveCSS("transition-duration", "0s");
   await expect(page.locator("[data-hero-video]")).not.toHaveAttribute("src", /.+/);
   await page.reload();
   await expect(page.locator("html")).toHaveClass(/\ba11y-no-motion\b/);
-  await expect(marquee).toBeHidden();
 });
 
 test("respects the browser's default font size", async ({ page }, testInfo) => {

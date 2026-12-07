@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { profile } from "../../src/data/profile";
 import { roles } from "../../src/data/experience";
-import { credentials, teachingCredentialIds } from "../../src/data/credentials";
+import { credentials } from "../../src/data/credentials";
 import { education } from "../../src/data/education";
 import { isValidPeriod } from "../../src/lib/period";
 
@@ -22,15 +22,6 @@ describe("content", () => {
   it("every external link is https", () => {
     const hrefs = Object.values(profile.links);
     for (const href of hrefs) expect(href.startsWith("https://"), href).toBe(true);
-  });
-
-  it("every image has alt text", () => {
-    for (const c of credentials) if (c.badge) expect(c.badge.alt.trim(), c.id).not.toBe("");
-  });
-
-  it("teaching chips reference existing credentials", () => {
-    const ids = new Set(credentials.map((c) => c.id));
-    for (const id of teachingCredentialIds) expect(ids.has(id), id).toBe(true);
   });
 
   it("resume downloads under the 2026 name", () => {
