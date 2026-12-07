@@ -4,6 +4,11 @@ import { ArrowDownRight, Download } from "@lucide/astro";
 import portrait from "../assets/portrait.jpg";
 import { profile } from "../data/profile";
 
+const lightScrim =
+  "linear-gradient(180deg, rgba(255,255,255,0.42), rgba(255,255,255,0.58)), radial-gradient(circle at 18% 16%, rgba(5,150,105,0.08), transparent 24%), radial-gradient(circle at 82% 18%, rgba(24,24,27,0.03), transparent 18%)";
+const darkScrim =
+  "linear-gradient(180deg, rgba(5,5,5,0.56), rgba(5,5,5,0.7)), radial-gradient(circle at 18% 16%, rgba(16,185,129,0.12), transparent 26%), radial-gradient(circle at 82% 18%, rgba(255,255,255,0.05), transparent 20%)";
+
 const delay = (ms: number) => `transition-delay: ${ms}ms`;
 ---
 
@@ -11,6 +16,12 @@ const delay = (ms: number) => `transition-delay: ${ms}ms`;
   id="home"
   class="relative flex min-h-[100svh] w-full items-start justify-center overflow-hidden pt-28 pb-12 sm:items-center sm:pt-32 sm:pb-16 lg:pb-20"
 >
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0">
+    <video data-hero-video muted loop playsinline preload="none" class="h-full w-full object-cover"></video>
+  </div>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0 dark:hidden" style={`background: ${lightScrim}`}></div>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0 hidden dark:block" style={`background: ${darkScrim}`}></div>
+
   <div class="relative z-10 mx-auto w-full max-w-7xl px-6">
     <div class="grid items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-8">
       <div class="lg:col-span-8">
@@ -82,3 +93,7 @@ const delay = (ms: number) => `transition-delay: ${ms}ms`;
   </div>
 
 </section>
+
+<script>
+  import "../scripts/hero-video";
+</script>

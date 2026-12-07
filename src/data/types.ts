@@ -38,7 +38,7 @@ export interface EducationItem {
   current: boolean;
 }
 
-export type SkillIcon = "wrench" | "network" | "headset" | "book";
+export type SkillIcon = "wrench" | "network" | "headset" | "presentation" | "book";
 export interface SkillCard {
   title: string;
   icon: SkillIcon;

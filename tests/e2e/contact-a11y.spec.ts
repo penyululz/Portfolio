@@ -101,6 +101,7 @@ test("pause animations disables reveal transitions and persists", async ({ page 
   await expect(pause).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("html")).toHaveClass(/\ba11y-no-motion\b/);
   await expect(page.locator("[data-reveal]").first()).toHaveCSS("transition-duration", "0s");
+  await expect(page.locator("[data-hero-video]")).not.toHaveAttribute("src", /.+/);
   await page.reload();
   await expect(page.locator("html")).toHaveClass(/\ba11y-no-motion\b/);
 });

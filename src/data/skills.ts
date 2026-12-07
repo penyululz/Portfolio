@@ -20,6 +20,11 @@ export const skillCards: SkillCard[] = [
       "Help customers and users troubleshoot hardware and software, explain fixes clearly, and handle equipment testing and warranty cases.",
   },
   {
+    title: "Teaching & Presentations",
+    icon: "presentation",
+    summary: "Create lesson slides and classroom presentations using Microsoft PowerPoint and Canva.",
+  },
+  {
     title: "Currently Learning",
     icon: "book",
     summary:

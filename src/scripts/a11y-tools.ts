@@ -57,6 +57,7 @@ if (toggle && panel) {
     if (focused === increase && increase?.disabled) decrease?.focus();
     if (focused === decrease && decrease?.disabled) increase?.focus();
     if (persist) safeSet(A11Y_KEY, JSON.stringify(next));
+    window.dispatchEvent(new CustomEvent<A11ySettings>("a11ychange", { detail: next }));
   };
 
   const setOpen = (open: boolean, restoreFocus = false) => {

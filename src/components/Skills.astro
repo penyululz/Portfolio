@@ -1,5 +1,5 @@
 ---
-import { BookOpen, Headset, Network, Wrench } from "@lucide/astro";
+import { BookOpen, Headset, Network, Presentation, Wrench } from "@lucide/astro";
 import SectionHeading from "./SectionHeading.astro";
 import { skillCards } from "../data/skills";
 import type { SkillIcon } from "../data/types";
@@ -8,6 +8,7 @@ const icons: Record<SkillIcon, typeof Wrench> = {
   wrench: Wrench,
   network: Network,
   headset: Headset,
+  presentation: Presentation,
   book: BookOpen,
 };
 ---

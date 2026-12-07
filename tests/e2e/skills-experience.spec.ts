@@ -16,6 +16,7 @@ test("practical skills and learning topics are separate", async ({ page }) => {
     "PC, Lab & Equipment Support",
     "CCTV & Networking",
     "Customer & Technical Support",
+    "Teaching & Presentations",
     "Currently Learning",
   ]);
   const learning = page.locator("#skills h3", { hasText: "Currently Learning" }).locator("..");
@@ -23,6 +24,8 @@ test("practical skills and learning topics are separate", async ({ page }) => {
     await expect(learning).toContainText(topic);
   }
   await expect(page.locator("#skills")).toContainText("Basic experience with IT asset management");
+  const teaching = page.locator("#skills h3", { hasText: "Teaching & Presentations" }).locator("..");
+  await expect(teaching).toContainText("Microsoft PowerPoint and Canva");
 });
 
 test("no horizontal overflow at 360", async ({ page }, testInfo) => {
