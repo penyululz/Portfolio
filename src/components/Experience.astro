@@ -7,7 +7,7 @@ const ordered = sortRolesByStartDesc(roles);
 ---
 
 <section id="experience" class="section">
-  <div class="mx-auto max-w-5xl px-6">
+  <div class="site-container">
     <SectionHeading lead="WORK" accent="EXPERIENCE" class="mb-12 sm:mb-16" />
 
     <div class="relative" data-timeline>
@@ -15,36 +15,36 @@ const ordered = sortRolesByStartDesc(roles);
       <div
         aria-hidden="true"
         data-timeline-fill
-        class="absolute top-0 bottom-0 left-[14px] z-10 w-[2px] origin-top bg-emerald-500 lg:left-1/2 lg:-translate-x-1/2"
+        class="absolute top-0 bottom-0 left-[14px] w-[2px] origin-top bg-emerald-500 lg:left-1/2 lg:-translate-x-1/2"
         style="transform: scaleY(1)"
       >
       </div>
 
-      <ol class="space-y-12 sm:space-y-16 lg:space-y-24">
+      <ol class="space-y-12 sm:space-y-16">
         {
           ordered.map((role, i) => {
             const even = i % 2 === 0;
             return (
-              <li class:list={["relative flex flex-col items-start gap-6 lg:flex-row lg:gap-0", even && "lg:flex-row-reverse"]} data-reveal>
+              <li class:list={["relative flex flex-col items-start lg:flex-row", even && "lg:flex-row-reverse"]}>
                 <span
                   aria-hidden="true"
-                  class="absolute left-[8px] mt-2 h-3.5 w-3.5 rounded-full border-2 border-emerald-500 bg-white shadow-[0_0_15px_rgba(16,185,129,0.35)] lg:left-1/2 lg:h-4 lg:w-4 lg:-translate-x-1/2 dark:bg-black dark:shadow-[0_0_15px_rgba(16,185,129,0.5)]"
+                  class="absolute left-[15px] mt-2 h-4 w-4 -translate-x-1/2 rounded-control border-2 border-emerald-600 bg-white lg:left-1/2 dark:border-emerald-400 dark:bg-zinc-950"
                 />
                 <div class="hidden lg:block lg:w-1/2" />
-                <div class:list={["w-full pl-10 sm:pl-12 lg:w-1/2 lg:pl-0", even ? "lg:pr-16 lg:text-right" : "lg:pl-16"]}>
-                  <div class:list={["mb-4 flex flex-wrap items-center gap-2", even && "lg:justify-end"]}>
-                    <span class="inline-block rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs font-bold tracking-widest text-emerald-800 uppercase dark:text-emerald-400">
+                <div class:list={["w-full min-w-0 pl-8 sm:pl-12 lg:w-1/2", even ? "lg:pl-0 lg:pr-16" : "lg:pl-16"]}>
+                  <div class="mb-3 flex flex-wrap items-center gap-2">
+                    <span class="date-badge">
                       {formatPeriod(role.period)}
                     </span>
                     {role.kind === "teaching" && (
-                      <span class="inline-block rounded-full border border-zinc-300 px-3 py-1 font-mono text-xs tracking-widest text-zinc-700 uppercase dark:border-zinc-700 dark:text-zinc-300">
+                      <span class="inline-block rounded-control border border-zinc-300 bg-white px-2 py-1 text-sm leading-normal text-zinc-800 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200">
                         Teaching
                       </span>
                     )}
                   </div>
-                  <h3 class="mb-2 text-xl font-bold tracking-tight text-zinc-950 sm:text-2xl lg:text-3xl dark:text-white">{role.title}</h3>
-                  <p class="mb-4 text-base font-medium text-zinc-700 sm:mb-5 sm:text-lg dark:text-zinc-400">{role.org}</p>
-                  <ul class:list={["space-y-2 text-base leading-relaxed text-zinc-700 dark:text-zinc-400", even && "lg:ml-auto"]}>
+                  <h3 class="mb-1 text-xl leading-tight font-semibold text-zinc-950 sm:text-2xl dark:text-white">{role.title}</h3>
+                  <p class="mb-4 text-base font-semibold text-zinc-800 dark:text-zinc-200">{role.org}</p>
+                  <ul class="max-w-[65ch] space-y-2 text-left text-base leading-relaxed text-zinc-800 dark:text-zinc-200">
                     {role.highlights.map((h) => (
                       <li>{h}</li>
                     ))}

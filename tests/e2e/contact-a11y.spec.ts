@@ -50,7 +50,7 @@ test("toggles set aria-pressed and html classes", async ({ page }) => {
   await underline.click();
   await expect(underline).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("html")).toHaveClass(/\ba11y-links-underline\b/);
-  await page.getByRole("button", { name: /Readable font/ }).click();
+  await page.getByRole("button", { name: /^Set readable font/ }).click();
   await expect(page.locator("html")).toHaveClass(/\ba11y-readable-font\b/);
 });
 
@@ -92,18 +92,22 @@ test("focus stays in the panel when increase reaches its limit", async ({ page }
   await expect(page.getByRole("button", { name: "Decrease text" })).toBeFocused();
 });
 
-test("pause animations disables reveal transitions and persists", async ({ page }) => {
+test("pause animations hides the moving skills text and persists", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
+  const marquee = page.locator(".skill-marquee");
+  await expect(marquee).toBeVisible();
   await openWidget(page);
   const pause = page.getByRole("button", { name: /Pause animations/ });
   await pause.click();
   await expect(pause).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("html")).toHaveClass(/\ba11y-no-motion\b/);
-  await expect(page.locator("[data-reveal]").first()).toHaveCSS("transition-duration", "0s");
+  await expect(marquee).toBeHidden();
+  await expect(pause).toHaveCSS("transition-duration", "0s");
   await expect(page.locator("[data-hero-video]")).not.toHaveAttribute("src", /.+/);
   await page.reload();
   await expect(page.locator("html")).toHaveClass(/\ba11y-no-motion\b/);
+  await expect(marquee).toBeHidden();
 });
 
 test("respects the browser's default font size", async ({ page }, testInfo) => {

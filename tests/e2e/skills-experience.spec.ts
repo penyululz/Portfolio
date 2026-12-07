@@ -36,6 +36,18 @@ test("no horizontal overflow at 360", async ({ page }, testInfo) => {
   expect(overflow).toBeLessThanOrEqual(0);
 });
 
+test("skills text scrolls and respects reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/#skills");
+  const marquee = page.locator(".skill-marquee");
+  const track = marquee.locator(".marquee-track").first();
+  await expect(marquee).toBeVisible();
+  const start = await track.evaluate((element) => getComputedStyle(element).transform);
+  await expect.poll(() => track.evaluate((element) => getComputedStyle(element).transform)).not.toBe(start);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(marquee).toBeHidden();
+});
+
 test("timeline order and periods", async ({ page }) => {
   await page.goto("/");
   const items = page.locator("#experience ol > li");

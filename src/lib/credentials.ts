@@ -1,19 +1,16 @@
 import type { Credential, DayDate } from "../data/types";
-import { MONTHS } from "./period";
-
-
-const formatDay = (d: DayDate) => `${d.day} ${MONTHS[d.month - 1]} ${d.year}`;
+import { formatDayDate } from "./period";
 
 export function formatCredentialDate(c: Credential): string | null {
   if (!c.date) return null;
   const { date, dateEnd } = c;
   if (dateEnd && dateEnd.year === date.year && dateEnd.month === date.month && dateEnd.day !== date.day) {
-    return `${date.day}–${dateEnd.day} ${MONTHS[date.month - 1]} ${date.year}`;
+    return `${date.day}–${formatDayDate(dateEnd)}`;
   }
   if (dateEnd && (dateEnd.year !== date.year || dateEnd.month !== date.month)) {
-    return `${formatDay(date)} – ${formatDay(dateEnd)}`;
+    return `${formatDayDate(date)} – ${formatDayDate(dateEnd)}`;
   }
-  return formatDay(date);
+  return formatDayDate(date);
 }
 
 const dayKey = (d: DayDate) => d.year * 10000 + d.month * 100 + d.day;

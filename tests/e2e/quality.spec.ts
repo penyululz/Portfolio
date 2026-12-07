@@ -44,6 +44,58 @@ test("no horizontal scroll at 360 with text at 130% and readable font", async ({
   }
 });
 
+test("375px controls are tappable and contact text fits at 130%", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "mobile", "phone viewport only");
+  await page.setViewportSize({ width: 375, height: 740 });
+  await page.addInitScript(() =>
+    localStorage.setItem(
+      "portfolio-accessibility-settings",
+      JSON.stringify({ textScale: 1.3, readableFont: true }),
+    ),
+  );
+
+  for (const colorScheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    await page.goto("/");
+    const menu = page.getByRole("button", { name: "Open navigation menu" });
+    await menu.click();
+    const controls = page.locator("header a:visible, header button:visible, #home a:visible, #contact a:visible");
+    for (const control of await controls.all()) {
+      const box = await control.boundingBox();
+      expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
+      expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+    }
+    await page.keyboard.press("Escape");
+
+    const contact = page.locator("#contact");
+    await contact.scrollIntoViewIfNeeded();
+    const clipped = await contact.locator("p, a, h2, h3").evaluateAll((nodes) =>
+      nodes.filter((node) => {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        const bounds = node.getBoundingClientRect();
+        return [...range.getClientRects()].some((rect) =>
+          rect.right > bounds.right + 1 || rect.right > window.innerWidth,
+        );
+      }).map((node) => node.textContent),
+    );
+    expect(clipped).toEqual([]);
+  }
+});
+
+test("teaching heading fits its column on wide screens", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "wide layout only");
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto("/");
+  const overflow = await page.locator("#teaching h2").evaluate((heading) => {
+    const range = document.createRange();
+    range.selectNodeContents(heading);
+    const limit = heading.parentElement!.getBoundingClientRect().right;
+    return Math.max(...[...range.getClientRects()].map((rect) => rect.right)) - limit;
+  });
+  expect(overflow).toBeLessThanOrEqual(1);
+});
+
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 

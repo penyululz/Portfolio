@@ -13,11 +13,11 @@ const byId = (id: string) => {
 
 describe("credentials", () => {
   it("formats a single day", () => {
-    expect(formatCredentialDate(byId("wayground-innovator"))).toBe("18 Aug 2026");
+    expect(formatCredentialDate(byId("wayground-innovator"))).toBe("18 August 2026");
   });
 
   it("formats a same-month range", () => {
-    expect(formatCredentialDate(byId("jpk-induction"))).toBe("11–12 Jul 2026");
+    expect(formatCredentialDate(byId("jpk-induction"))).toBe("11–12 July 2026");
   });
 
   it("returns null when undated", () => {

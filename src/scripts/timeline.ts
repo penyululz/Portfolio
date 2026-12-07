@@ -9,7 +9,7 @@ if (track && fill) {
 
   const update = () => {
     queued = false;
-    if (reduceMotion.matches) {
+    if (reduceMotion.matches || document.documentElement.classList.contains("a11y-no-motion")) {
       fill.style.transform = "scaleY(1)";
       return;
     }
@@ -25,6 +25,7 @@ if (track && fill) {
 
   window.addEventListener("scroll", schedule, { passive: true });
   window.addEventListener("resize", schedule);
+  window.addEventListener("a11ychange", schedule);
   reduceMotion.addEventListener("change", schedule);
   update();
 }

@@ -16,7 +16,7 @@ import Experience from "../components/Experience.astro";
 <BaseLayout>
   <PageBackground />
   <Navbar />
-  <main id="main" class="relative z-10">
+  <main id="main" class="relative z-(--layer-content)">
     <Hero />
     <About />
     <Skills />
@@ -28,7 +28,3 @@ import Experience from "../components/Experience.astro";
   <Footer />
   <AccessibilityTools />
 </BaseLayout>
-
-<script>
-  import "../scripts/reveal";
-</script>

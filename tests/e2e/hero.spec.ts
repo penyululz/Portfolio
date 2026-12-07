@@ -11,14 +11,14 @@ test("eyebrow and tagline match profile", async ({ page }) => {
   await page.goto("/");
   const hero = page.locator("#home");
   await expect(hero).toContainText("Computer Hardware, IT Support & Teaching");
-  await expect(hero).toContainText("repair laptops and desktops");
+  await expect(hero).toContainText("I teach at Tech Terrain College.");
 });
 
 test("CTAs", async ({ page }) => {
   await page.goto("/");
   const hero = page.locator("#home");
-  await expect(hero.getByRole("link", { name: "View Skills" })).toHaveAttribute("href", "#skills");
-  await expect(hero.getByRole("link", { name: "Download Resume" })).toHaveAttribute(
+  await expect(hero.getByRole("link", { name: "View skills", exact: true })).toHaveAttribute("href", "#skills");
+  await expect(hero.getByRole("link", { name: "Download resume", exact: true })).toHaveAttribute(
     "download",
     "Mohamad-Faris-Danial-Resume-2026.pdf",
   );

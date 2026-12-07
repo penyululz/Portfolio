@@ -24,7 +24,7 @@ test("resume link downloads the 2026 resume", async ({ page, request }, testInfo
   if (testInfo.project.name === "mobile") {
     await page.getByRole("button", { name: "Open navigation menu" }).click();
   }
-  const link = page.locator("header").getByRole("link", { name: "Download Resume" }).filter({ visible: true });
+  const link = page.locator("header").getByRole("link", { name: "Download resume", exact: true }).filter({ visible: true });
   await expect(link).toHaveAttribute("href", "/resume.pdf");
   await expect(link).toHaveAttribute("download", "Mohamad-Faris-Danial-Resume-2026.pdf");
   const res = await request.get("/resume.pdf");

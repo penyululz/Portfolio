@@ -3,8 +3,24 @@
 @custom-variant dark (&:where(.dark, .dark *));
 @custom-variant js (html.js &);
 
+@theme {
+  --radius-control: 0.375rem;
+  --radius-card: 0.75rem;
+  --radius-panel: 1.25rem;
+}
+
 :root {
   --app-font-scale: 1;
+  --control-duration: 200ms;
+  --focus-color: var(--color-emerald-700);
+  --layer-content: 10;
+  --layer-header: 20;
+  --layer-panel: 30;
+  --layer-skip: 40;
+}
+
+:root.dark {
+  --focus-color: var(--color-emerald-400);
 }
 
 @layer base {
@@ -17,6 +33,20 @@
     text-rendering: optimizeLegibility;
   }
 
+  body {
+    line-height: 1.6;
+  }
+
+  :where(a[href], button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--focus-color);
+    outline-offset: 2px;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
   /* Without JS, the menu link targets #mobile-menu. Same layer as preflight's important [hidden], so specificity wins.
      Choosing a section link moves :target away, which closes the menu again. */
   html:not(.js) #mobile-menu:target {
@@ -24,34 +54,46 @@
   }
 }
 
+@utility tap-target {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+}
+
+@utility site-container {
+  @apply mx-auto w-full max-w-7xl px-6;
+}
+
+@utility action-primary {
+  @apply bg-emerald-500 text-emerald-950 transition-colors duration-(--control-duration) hover:bg-emerald-400 active:bg-emerald-600;
+}
+
+@utility action-neutral {
+  @apply border border-zinc-300 bg-white text-zinc-800 transition-colors duration-(--control-duration) hover:bg-zinc-100 active:bg-zinc-200 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:bg-zinc-900 dark:active:bg-zinc-800;
+}
+
+@utility action-muted {
+  @apply text-zinc-800 transition-colors duration-(--control-duration) hover:bg-zinc-100 active:bg-zinc-200 dark:text-zinc-200 dark:hover:bg-zinc-900 dark:active:bg-zinc-800;
+}
+
+@utility date-badge {
+  @apply inline-block max-w-full rounded-control border border-emerald-700/25 bg-emerald-50 px-2 py-1 text-sm leading-normal font-semibold text-emerald-900 tabular-nums dark:border-emerald-400/30 dark:bg-emerald-950 dark:text-emerald-200;
+}
+
 @layer utilities {
   .display-title {
-    font-weight: 900;
+    font-weight: 800;
     text-transform: uppercase;
     letter-spacing: -0.04em;
-    line-height: 0.9;
-    text-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.7),
-      0 14px 28px rgba(24, 24, 27, 0.08);
-  }
-
-  .dark .display-title {
-    text-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.06),
-      0 14px 28px rgba(0, 0, 0, 0.34);
+    line-height: 1.02;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
   }
 
   .eyebrow {
-    font-family: var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.22em;
-    font-size: var(--text-xs);
-    line-height: var(--text-xs--line-height);
-    color: var(--color-emerald-700);
-    @variant sm {
-      font-size: var(--text-sm);
-      line-height: var(--text-sm--line-height);
-    }
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    font-weight: 600;
+    color: var(--color-emerald-800);
     @variant dark {
       color: var(--color-emerald-400);
     }
@@ -59,37 +101,18 @@
 
   .section {
     position: relative;
-    padding-block: 5rem;
-    scroll-margin-top: 6rem;
-    @variant sm {
-      padding-block: 6rem;
-    }
+    padding-block: 3rem;
+    scroll-margin-top: 4rem;
     @variant lg {
-      padding-block: 8rem;
+      padding-block: 4rem;
     }
-  }
-}
-
-[data-reveal] {
-  transition:
-    opacity 0.6s ease-out,
-    transform 0.6s ease-out;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html.js [data-reveal]:not(.is-visible) {
-    opacity: 0;
-    transform: translateY(24px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
+    --control-duration: 0ms;
     scroll-behavior: auto;
-  }
-
-  [data-reveal] {
-    transition: none;
   }
 }
 
@@ -109,14 +132,7 @@ html.a11y-readable-font select {
   letter-spacing: 0.01em;
 }
 
-/* "Pause animations" in the accessibility widget (WCAG 2.2.2) */
-html.a11y-no-motion *,
-html.a11y-no-motion *::before,
-html.a11y-no-motion *::after {
-  animation: none !important;
-  transition: none !important;
-}
-
 html.a11y-no-motion {
+  --control-duration: 0ms;
   scroll-behavior: auto;
 }

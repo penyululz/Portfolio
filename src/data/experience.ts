@@ -1,11 +1,11 @@
 import type { Role } from "./types";
 
 export const LECTURER_HIGHLIGHTS = [
-  "Prepared and delivered structured lectures and tutorials with clear learning outcomes.",
-  "Designed and evaluated assignments, projects, and examinations to measure performance.",
-  "Provided academic guidance and mentorship to support student success.",
-  "Collaborated with colleagues to enhance teaching materials and improve delivery methods.",
-  "Contributed to departmental initiatives and academic events.",
+  "Planned and taught lectures and tutorials.",
+  "Designed and marked assignments, practical projects, and exams.",
+  "Guided students through coursework.",
+  "Worked with colleagues to improve teaching materials and lessons.",
+  "Helped with department projects and academic events.",
 ];
 
 export const roles: Role[] = [
@@ -28,10 +28,10 @@ export const roles: Role[] = [
     period: { start: { year: 2025, month: 6 }, end: { year: 2025, month: 10 } },
     kind: "it",
     highlights: [
-      "Managed IT systems and improved user experience in production environments",
-      "Maintained server systems and physical infrastructure (OEE systems)",
-      "Implemented cybersecurity protocols and network configurations",
-      "Provided troubleshooting and remote technical support",
+      "Managed IT systems in a production environment.",
+      "Maintained servers and equipment used by OEE systems.",
+      "Configured networks and applied security procedures.",
+      "Troubleshot issues and provided remote support.",
     ],
   },
   {
@@ -59,8 +59,8 @@ export const roles: Role[] = [
     period: { start: { year: 2023, month: 1 }, end: { year: 2024, month: 9 } },
     kind: "it",
     highlights: [
-      "Provided technical support for customers, handled troubleshooting, installations, testing, and warranty cases.",
-      "Gained hands-on experience solving real hardware and software issues.",
+      "Helped customers troubleshoot hardware and software issues.",
+      "Handled installations, equipment testing, and warranty cases.",
     ],
   },
   {
@@ -70,8 +70,8 @@ export const roles: Role[] = [
     period: { start: { year: 2022 }, end: { year: 2023 } },
     kind: "it",
     highlights: [
-      "Diagnosed PC and software issues, performed repairs, and handled routine system maintenance.",
-      "Supported users with setup, troubleshooting, and practical fixes.",
+      "Diagnosed and repaired PCs and carried out routine maintenance.",
+      "Helped users set up equipment and resolve software issues.",
     ],
   },
   {
@@ -81,8 +81,7 @@ export const roles: Role[] = [
     period: { start: { year: 2021 }, end: { year: 2022 } },
     kind: "it",
     highlights: [
-      "Handled basic repairs, installations, and walk-in troubleshooting requests.",
-      "Built early hands-on experience in hardware support and customer-facing technical work.",
+      "Handled basic repairs, installations, and walk-in technical support.",
     ],
   },
 ];

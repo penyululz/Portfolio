@@ -1,12 +1,16 @@
-import type { Period, Role, YearMonth } from "../data/types";
+import type { DayDate, Period, Role, YearMonth } from "../data/types";
 
 export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const contractDateFormat = new Intl.DateTimeFormat("en-GB", {
+const dayDateFormat = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
   month: "long",
   year: "numeric",
   timeZone: "UTC",
 });
+
+export function formatDayDate({ year, month, day }: DayDate): string {
+  return dayDateFormat.format(Date.UTC(year, month - 1, day));
+}
 
 export function formatYearMonth(ym: YearMonth): string {
   return ym.month ? `${MONTHS[ym.month - 1]} ${ym.year}` : String(ym.year);
@@ -17,9 +21,7 @@ export function formatPeriod(p: Period): string {
   if (p.end !== "present") return `${start} – ${formatYearMonth(p.end)}`;
   if (!p.contractEnd) return `${start} – Present`;
 
-  const { year, month, day } = p.contractEnd;
-  const end = contractDateFormat.format(Date.UTC(year, month - 1, day));
-  return `${start} – ${end}`;
+  return `${start} – ${formatDayDate(p.contractEnd)}`;
 }
 
 const validMonth = (ym: YearMonth) =>

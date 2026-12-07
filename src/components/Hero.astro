@@ -3,81 +3,61 @@ import { Image } from "astro:assets";
 import { ArrowDownRight, Download } from "@lucide/astro";
 import portrait from "../assets/portrait.jpg";
 import { profile } from "../data/profile";
-
-const lightScrim =
-  "linear-gradient(180deg, rgba(255,255,255,0.42), rgba(255,255,255,0.58)), radial-gradient(circle at 18% 16%, rgba(5,150,105,0.08), transparent 24%), radial-gradient(circle at 82% 18%, rgba(24,24,27,0.03), transparent 18%)";
-const darkScrim =
-  "linear-gradient(180deg, rgba(5,5,5,0.56), rgba(5,5,5,0.7)), radial-gradient(circle at 18% 16%, rgba(16,185,129,0.12), transparent 26%), radial-gradient(circle at 82% 18%, rgba(255,255,255,0.05), transparent 20%)";
-
-const delay = (ms: number) => `transition-delay: ${ms}ms`;
 ---
 
 <section
   id="home"
-  class="relative flex min-h-[100svh] w-full items-start justify-center overflow-hidden pt-28 pb-12 sm:items-center sm:pt-32 sm:pb-16 lg:pb-20"
+  class="relative flex min-h-[100svh] w-full items-start justify-center overflow-hidden pt-16 sm:items-center"
 >
   <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0">
     <video data-hero-video muted loop playsinline preload="none" class="h-full w-full object-cover"></video>
   </div>
-  <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0 dark:hidden" style={`background: ${lightScrim}`}></div>
-  <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0 hidden dark:block" style={`background: ${darkScrim}`}></div>
+  <div aria-hidden="true" class="hero-scrim pointer-events-none absolute inset-0"></div>
 
-  <div class="relative z-10 mx-auto w-full max-w-7xl px-6">
-    <div class="grid items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-8">
-      <div class="lg:col-span-8">
-        <div class="mb-3 flex items-center gap-3 sm:gap-4" data-reveal style={delay(0)}>
-          <span aria-hidden="true" class="h-[2px] w-10 shrink-0 bg-emerald-500 sm:w-12"></span>
+  <div class="site-container relative py-12 sm:py-16">
+    <div class="grid items-center gap-8 lg:grid-cols-12">
+      <div class="min-w-0 lg:col-span-8">
+        <div class="mb-3 flex items-center gap-3 sm:gap-4">
+          <span aria-hidden="true" class="h-0.5 w-8 shrink-0 bg-emerald-500 sm:w-12"></span>
           <p class="eyebrow">{profile.eyebrow}</p>
         </div>
 
         <h1
-          class="display-title text-[16vw] leading-[0.86] tracking-[-0.045em] sm:text-[12vw] lg:text-[7vw]"
-          data-reveal
-          style={delay(100)}
+          class="display-title text-[clamp(2.5rem,10vw,5.5rem)]"
         >
           <span class="block text-zinc-900 dark:text-zinc-100">FARIS</span>
           <span class="block text-emerald-700 dark:text-emerald-400">DANIAL</span>
         </h1>
 
         <p
-          class="mt-6 max-w-xl text-base leading-relaxed font-light text-zinc-700 sm:mt-8 sm:text-lg md:text-xl dark:text-zinc-300"
-          data-reveal
-          style={delay(200)}
+          class="mt-6 max-w-[65ch] text-base leading-relaxed text-zinc-800 sm:text-lg dark:text-zinc-200"
         >
           {profile.tagline}
         </p>
 
-        <div class="mt-8 flex flex-wrap gap-4 sm:mt-12 sm:gap-6" data-reveal style={delay(300)}>
+        <div class="mt-8 flex flex-wrap items-stretch gap-3">
           <a
             href="#skills"
-            class="group relative flex items-center gap-3 overflow-hidden rounded-full bg-zinc-900 px-6 py-3.5 text-sm font-bold text-white transition-transform duration-200 hover:scale-[1.02] sm:px-8 sm:py-4 sm:text-base dark:bg-white dark:text-black"
+            class="action-primary tap-target inline-flex items-center gap-2 rounded-card px-4 py-3 text-base font-semibold whitespace-nowrap"
           >
-            <span
-              aria-hidden="true"
-              class="absolute inset-0 translate-y-full bg-emerald-400 transition-transform duration-200 ease-out group-hover:translate-y-0 motion-reduce:transition-none"
-            ></span>
-            <span class="relative z-10 group-hover:text-black">View Skills</span>
-            <ArrowDownRight
-              class="relative z-10 h-5 w-5 transition-transform duration-200 group-hover:-rotate-45 group-hover:text-black"
-              aria-hidden="true"
-            />
+            View skills
+            <ArrowDownRight class="h-4 w-4 shrink-0" aria-hidden="true" />
           </a>
           <a
             href={profile.resume.href}
             download={profile.resume.downloadName}
-            class="flex items-center gap-3 rounded-full border border-zinc-300 bg-white/85 px-6 py-3.5 text-sm font-semibold text-zinc-900 shadow-[0_16px_34px_-24px_rgba(24,24,27,0.45)] backdrop-blur-md transition-transform duration-200 hover:scale-[1.02] sm:px-8 sm:py-4 sm:text-base dark:border-zinc-700 dark:bg-zinc-950/70 dark:text-white"
+            class="action-neutral tap-target inline-flex items-center gap-2 rounded-card px-4 py-3 text-base font-semibold whitespace-nowrap"
           >
-            <Download class="h-5 w-5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-            <span>Download Resume</span>
+            <Download class="h-4 w-4 shrink-0" aria-hidden="true" />
+            Download resume
           </a>
         </div>
       </div>
 
-      <div class="flex items-center justify-center lg:col-span-4" data-reveal style={delay(150)}>
+      <div class="flex min-w-0 items-center justify-center lg:col-span-4">
         <div
-          class="relative aspect-[3/4] w-full max-w-[12rem] overflow-hidden rounded-full border border-zinc-200 grayscale transition-[filter] duration-300 hover:grayscale-0 sm:max-w-[15rem] lg:max-w-[26rem] dark:border-zinc-800/60"
+          class="aspect-square w-full max-w-[12rem] overflow-hidden rounded-full sm:max-w-[15rem] lg:max-w-[22rem]"
         >
-          <span aria-hidden="true" class="absolute inset-0 z-10 bg-emerald-500/10 mix-blend-overlay"></span>
           <Image
             src={portrait}
             alt="Portrait of Mohamad Faris Danial"
@@ -85,15 +65,33 @@ const delay = (ms: number) => `transition-delay: ${ms}ms`;
             sizes="(min-width: 1024px) 26rem, (min-width: 640px) 15rem, 12rem"
             loading="eager"
             fetchpriority="high"
-            class="h-full w-full scale-110 object-cover"
+            class="h-full w-full object-cover"
           />
         </div>
       </div>
     </div>
   </div>
-
 </section>
 
 <script>
   import "../scripts/hero-video";
 </script>
+
+<style>
+  .hero-scrim {
+    --scrim: rgb(255 255 255 / 86%);
+    --scrim-edge: rgb(255 255 255 / 32%);
+    background: var(--scrim);
+  }
+
+  :global(.dark) .hero-scrim {
+    --scrim: rgb(9 9 11 / 82%);
+    --scrim-edge: rgb(9 9 11 / 32%);
+  }
+
+  @media (min-width: 1024px) {
+    .hero-scrim {
+      background: linear-gradient(to right, var(--scrim) 66%, var(--scrim-edge));
+    }
+  }
+</style>

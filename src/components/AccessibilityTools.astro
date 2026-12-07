@@ -2,12 +2,12 @@
 import { Accessibility, Pause, RotateCcw, Type, Underline, ZoomIn, ZoomOut } from "@lucide/astro";
 
 const action =
-  "flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm text-zinc-800 transition-colors hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-45 dark:text-zinc-100 dark:hover:bg-zinc-800/70";
+  "action-muted tap-target flex w-full items-center gap-2 rounded-card px-2 py-2 text-left text-sm whitespace-nowrap disabled:bg-transparent dark:disabled:bg-transparent";
 const iconClass = "h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400";
-const stateClass = "text-[10px] font-black tracking-[0.18em] text-zinc-600 uppercase dark:text-zinc-400";
+const stateClass = "text-sm font-semibold text-zinc-700 dark:text-zinc-300";
 ---
 
-<div class="fixed right-4 bottom-4 z-[90] flex flex-row-reverse items-end gap-3 sm:right-6 sm:bottom-6">
+<div class="fixed right-4 bottom-4 z-(--layer-panel) flex flex-row-reverse items-end gap-3 sm:right-6 sm:bottom-6">
   <button
     type="button"
     data-a11y-toggle
@@ -15,7 +15,7 @@ const stateClass = "text-[10px] font-black tracking-[0.18em] text-zinc-600 upper
     aria-label="Open accessibility tools"
     aria-expanded="false"
     aria-controls="a11y-panel"
-    class="flex h-14 w-14 items-center justify-center rounded-[1.25rem] border border-emerald-500/25 bg-zinc-950 text-white shadow-[0_20px_48px_-18px_rgba(16,185,129,0.45)] transition-transform hover:scale-[1.04] dark:bg-white dark:text-black"
+    class="action-neutral tap-target flex size-12 items-center justify-center rounded-card"
   >
     <Accessibility class="h-6 w-6" aria-hidden="true" />
   </button>
@@ -25,23 +25,20 @@ const stateClass = "text-[10px] font-black tracking-[0.18em] text-zinc-600 upper
     hidden
     role="group"
     aria-label="Accessibility tools"
-    class="fixed inset-x-4 bottom-20 max-h-[min(28rem,72vh)] overflow-y-auto rounded-[1.6rem] border border-zinc-200 bg-white p-4 shadow-[0_24px_60px_-28px_rgba(24,24,27,0.28)] sm:static sm:inset-auto sm:w-72 dark:border-zinc-800 dark:bg-zinc-950 dark:shadow-[0_28px_70px_-32px_rgba(0,0,0,0.7)]"
+    class="fixed inset-x-4 bottom-[calc(4rem+8px)] max-h-[min(32rem,72dvh)] overflow-y-auto rounded-panel border border-zinc-200 bg-white p-2 sm:static sm:inset-auto sm:w-72 dark:border-zinc-700 dark:bg-zinc-950"
   >
-    <div class="flex items-center justify-between gap-3 border-b border-zinc-200 px-1 pb-3 dark:border-zinc-800">
+    <div class="flex items-center justify-between gap-3 px-2 py-2">
       <div>
-        <p class="text-sm font-black tracking-tight text-zinc-950 dark:text-white">Accessibility</p>
-        <p class="mt-1 text-[11px] font-medium tracking-[0.18em] text-zinc-600 uppercase dark:text-zinc-400">
-          Text and readability tools
-        </p>
+        <p class="text-base font-semibold text-zinc-950 dark:text-white">Accessibility</p>
       </div>
       <span
         data-a11y-scale
-        class="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-[10px] tracking-[0.22em] text-emerald-800 uppercase dark:text-emerald-400"
+        class="text-sm font-semibold text-emerald-800 tabular-nums dark:text-emerald-300"
         >100%</span
       >
     </div>
 
-    <div class="mt-3 space-y-1">
+    <div class="mt-2 space-y-1">
       <button type="button" data-a11y-increase class={action}>
         <ZoomIn class={iconClass} aria-hidden="true" /><span class="flex-1">Increase text</span>
       </button>
@@ -53,7 +50,7 @@ const stateClass = "text-[10px] font-black tracking-[0.18em] text-zinc-600 upper
         <span data-state class={stateClass}>Off</span>
       </button>
       <button type="button" data-a11y-readable aria-pressed="false" class={action}>
-        <Type class={iconClass} aria-hidden="true" /><span class="flex-1">Readable font</span>
+        <Type class={iconClass} aria-hidden="true" /><span class="flex-1">Set readable font</span>
         <span data-state class={stateClass}>Off</span>
       </button>
       <button type="button" data-a11y-motion aria-pressed="false" class={action}>
@@ -62,7 +59,7 @@ const stateClass = "text-[10px] font-black tracking-[0.18em] text-zinc-600 upper
       </button>
     </div>
 
-    <div class="mt-3 border-t border-zinc-200 pt-3 dark:border-zinc-800">
+    <div class="mt-2">
       <button type="button" data-a11y-reset class={action}>
         <RotateCcw class={iconClass} aria-hidden="true" /><span class="flex-1">Reset settings</span>
       </button>

@@ -13,7 +13,7 @@ test("teaching lists both lecturer roles", async ({ page }) => {
 });
 
 test("teaching chips in order", async ({ page }) => {
-  await expect(page.locator("#teaching [data-credential] h3")).toHaveText([
+  await expect(page.locator("#teaching [data-credential] h4")).toHaveText([
     "Professional Development Innovator",
     "Certified Game Changer",
     "TM002 Basic Training Methodology for Instructors",
@@ -30,15 +30,15 @@ test("relevant credentials are listed newest first", async ({ page }) => {
   await expect(cards).toHaveCount(6);
   await expect(cards.first().locator("h3")).toHaveText("Cultivating Integrity in the Workplace");
   await expect(cards.first()).toContainText("HRD Corp e-LATiH");
-  await expect(cards.first().locator("time")).toHaveText("20 Aug 2026");
+  await expect(cards.first().locator("time")).toHaveText("20 August 2026");
   await expect(cards.last().locator("h3")).toHaveText("Kursus Induksi Personel Pentauliahan PP-PPD-PPB");
 });
 
 test("date range format", async ({ page }) => {
   const jpk = page.locator("#credentials [data-credential]", { hasText: "PP-PPD-PPB" });
-  await expect(jpk).toContainText("11–12 Jul 2026");
+  await expect(jpk).toContainText("11–12 July 2026");
   const tm002 = page.locator("#credentials [data-credential]", { hasText: "TM002" });
-  await expect(tm002).toContainText("13–17 Jul 2026");
+  await expect(tm002).toContainText("13–17 July 2026");
 });
 
 test("education lists four items, MSU current", async ({ page }) => {
