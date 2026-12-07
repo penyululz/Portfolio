@@ -41,6 +41,7 @@ test("timeline order and periods", async ({ page }) => {
   const items = page.locator("#experience ol > li");
   await expect(items.locator("h3")).toHaveText(TITLES);
   await expect(items.first()).toContainText("Jul 2026 – Present");
+  await expect(items.first()).toContainText("Contract ends 30 June 2027");
 });
 
 test("timeline fill reaches full at the end", async ({ page }, testInfo) => {

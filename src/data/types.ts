@@ -2,7 +2,10 @@ import type { ImageMetadata } from "astro";
 
 /** Month is 1–12; omit it for year-only precision. */
 export type YearMonth = { year: number; month?: number };
-export type Period = { start: YearMonth; end: YearMonth | "present" };
+export type Period = { start: YearMonth } & (
+  | { end: "present"; contractEnd?: DayDate }
+  | { end: YearMonth }
+);
 
 export type RoleKind = "teaching" | "it" | "dev";
 export interface Role {

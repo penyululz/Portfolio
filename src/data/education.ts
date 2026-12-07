@@ -26,7 +26,7 @@ export const education: EducationItem[] = [
     id: "spm",
     title: "Sijil Pelajaran Malaysia (SPM)",
     institution: "Malaysian Examinations Syndicate",
-    status: "Completed",
+    status: "Completed (2020 examination)",
     current: false,
   },
 ];

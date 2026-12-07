@@ -13,7 +13,11 @@ export const roles: Role[] = [
     id: "ttc-ft",
     title: "Full-Time Lecturer",
     org: "Tech Terrain College",
-    period: { start: { year: 2026, month: 7 }, end: "present" },
+    period: {
+      start: { year: 2026, month: 7 },
+      end: "present",
+      contractEnd: { year: 2027, month: 6, day: 30 },
+    },
     kind: "teaching",
     highlights: LECTURER_HIGHLIGHTS,
   },
