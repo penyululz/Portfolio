@@ -1,8 +1,7 @@
 # Mohamad Faris Danial — Portfolio 2026
 
-Single-page portfolio presenting Faris as a **Lecturer & Technical Builder**: teaching at Tech Terrain College, backed by hands-on IT support, deployment and full-stack projects. Built with Astro (static output), Tailwind CSS 4 and a few small TypeScript scripts; no UI framework runtime.
+Single-page portfolio covering Faris's work in computer hardware, customer and technical support, and teaching at Tech Terrain College. Built with Astro and Tailwind CSS 4.
 
-The design carries over the previous React portfolio: zinc and emerald palette, two-tone display headings, theme-aware hero video, rotated skills marquee, scroll-driven experience timeline, project carousel and an accessibility tools widget.
 
 ## Requirements
 
@@ -24,22 +23,21 @@ npm run verify                    # type check, unit tests, build, dist check, e
 | `npm run test` | Vitest unit tests (`tests/unit`) |
 | `npm run test:e2e` | Playwright tests against the built site (`tests/e2e`, desktop 1280px and phone 360px) |
 | `npm run check:dist` | Privacy and size gate on `dist/` |
-| `npm run assets:import` | Re-imports images, videos and the resume from the owner's folders |
+| `npm run assets:import` | Re-imports images and brand assets from the owner's folders |
 | `npm run og` | Renders `scripts/og-image.svg` to `public/og-image.png` |
 
 ## Editing content
 
-All copy lives in typed data modules. The design spec (`docs/superpowers/specs/2026-10-16-portfolio-design.md`, §4) is the source they were written from.
+Most portfolio copy lives in typed data modules.
 
 | File | Content |
 |---|---|
 | `src/data/profile.ts` | Name, tagline, about text, contact links, resume |
 | `src/data/experience.ts` | Roles, periods and highlights (timeline and teaching section) |
-| `src/data/projects.ts` | Featured carousel and self-hosted projects; every project is marked AI-assisted |
-| `src/data/skills.ts` | Marquee rows and skill cards |
+| `src/data/skills.ts` | Practical skills and learning topics |
 | `src/data/education.ts`, `src/data/credentials.ts` | Education and certificates |
 
-Images for projects and badges live in `src/assets/`; Astro optimises them at build time.
+Astro optimises the portrait, backgrounds and badges in `src/assets/` at build time. The downloadable portfolio resume is maintained separately in `public/resume.pdf`.
 
 ## Privacy rule
 

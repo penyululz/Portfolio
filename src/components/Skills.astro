@@ -1,29 +1,22 @@
 ---
-import { Code, Presentation, Server, Wrench } from "@lucide/astro";
-import Marquee from "./Marquee.astro";
+import { BookOpen, Headset, Network, Wrench } from "@lucide/astro";
 import SectionHeading from "./SectionHeading.astro";
-import { marqueeRows, skillCards } from "../data/skills";
+import { skillCards } from "../data/skills";
 import type { SkillIcon } from "../data/types";
 
-const icons: Record<SkillIcon, typeof Code> = {
-  presentation: Presentation,
+const icons: Record<SkillIcon, typeof Wrench> = {
   wrench: Wrench,
-  server: Server,
-  code: Code,
+  network: Network,
+  headset: Headset,
+  book: BookOpen,
 };
 ---
 
 <section id="skills" class="section overflow-x-clip">
-  <div class="mb-14 flex -rotate-2 flex-col gap-3 sm:mb-18 sm:scale-105 sm:gap-4 lg:mb-24">
-    <Marquee items={marqueeRows[0]} seconds={35} />
-    <Marquee items={marqueeRows[1]} seconds={45} reverse />
-  </div>
-
   <div class="relative z-10 mx-auto max-w-7xl px-6">
     <SectionHeading
-      lead="CORE"
-      accent="SKILLS"
-      copy="Skills grouped around teaching, hands-on support, deployment work and software development."
+      lead="SKILLS"
+      accent="& LEARNING"
       class="mb-10 sm:mb-14"
     />
 

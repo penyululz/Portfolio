@@ -2,14 +2,7 @@
 import "../styles/global.css";
 import { SITE } from "../site.config";
 import { profile } from "../data/profile";
-import { marqueeRows } from "../data/skills";
-
-interface Props {
-  title?: string;
-  description?: string;
-}
-
-const { title = SITE.title, description = SITE.description } = Astro.props;
+const { title, description } = SITE;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
 const ogImage = `${SITE.url}/og-image.png`;
 const ogImageAlt = "Portfolio preview for Mohamad Faris Danial";
@@ -19,12 +12,21 @@ const personJsonLd = JSON.stringify({
   "@type": "Person",
   name: profile.fullName,
   alternateName: profile.shortName,
-  jobTitle: "Lecturer & Technical Builder",
+  jobTitle: "Lecturer",
   worksFor: { "@type": "CollegeOrUniversity", name: "Tech Terrain College" },
   email: `mailto:${profile.email}`,
   url: SITE.url,
-  sameAs: [profile.links.linkedin, profile.links.github, profile.links.website],
-  knowsAbout: [...new Set(marqueeRows.flat())],
+  sameAs: [profile.links.linkedin],
+  knowsAbout: [
+    "Computer hardware",
+    "PC and lab setup",
+    "Laptop and desktop repair",
+    "CCTV",
+    "Networking",
+    "Customer support",
+    "Technical support",
+    "Teaching",
+  ],
 });
 ---
 

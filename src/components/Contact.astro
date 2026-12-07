@@ -15,22 +15,6 @@ const eyebrow = "font-mono text-xs tracking-[0.24em] text-zinc-600 uppercase dar
 const title = "mt-2 text-xl font-black tracking-tight text-zinc-950 sm:text-2xl dark:text-white";
 const body = "mt-2 text-sm leading-relaxed text-zinc-700 dark:text-zinc-400";
 
-const external = [
-  {
-    label: "LinkedIn",
-    href: profile.links.linkedin,
-    icon: "linkedin" as const,
-    eyebrow: "Professional Profile",
-    description: "Background, experience and ongoing work across teaching, IT support, development and deployment.",
-  },
-  {
-    label: "GitHub",
-    href: profile.links.github,
-    icon: "github" as const,
-    eyebrow: "Projects & Code",
-    description: "Source for projects like Melodia, plus the systems I build, review and deploy.",
-  },
-];
 ---
 
 <section id="contact" class="section">
@@ -48,7 +32,7 @@ const external = [
             lead="CONTACT"
             accent="ME"
             stacked
-            copy="Open to teaching and training roles, IT and deployment work, and web projects. I focus on clear communication and solutions that work."
+            copy="Get in touch about computer hardware, customer and technical support, or teaching and training."
           />
         </div>
 
@@ -72,25 +56,18 @@ const external = [
               </div>
             </div>
           </li>
-          {
-            external.map((item) => (
-              <li>
-                <a href={item.href} target="_blank" rel="noopener noreferrer" class={card}>
-                  <div class="flex items-start justify-between gap-4">
-                    <span class={iconTile}>
-                      <BrandIcon name={item.icon} />
-                    </span>
-                    <ArrowUpRight class={arrow} aria-hidden="true" />
-                  </div>
-                  <div class="mt-4 sm:mt-5">
-                    <p class={eyebrow}>{item.eyebrow}</p>
-                    <h3 class={title}>{item.label}</h3>
-                    <p class={body}>{item.description}</p>
-                  </div>
-                </a>
-              </li>
-            ))
-          }
+          <li class="md:col-span-2">
+            <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" class={card}>
+              <div class="flex items-start justify-between gap-4">
+                <span class={iconTile}><BrandIcon /></span>
+                <ArrowUpRight class={arrow} aria-hidden="true" />
+              </div>
+              <div class="mt-4 sm:mt-5">
+                <p class={eyebrow}>Professional Profile</p>
+                <h3 class={title}>LinkedIn</h3>
+              </div>
+            </a>
+          </li>
         </ul>
       </div>
     </div>

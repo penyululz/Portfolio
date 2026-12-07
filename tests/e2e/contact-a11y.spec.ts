@@ -11,8 +11,6 @@ test("contact links", async ({ page }) => {
   await expect(contact.locator('a[href="tel:+60135858199"]')).toHaveCount(1);
   const linkedin = contact.locator('a[href="https://www.linkedin.com/in/mohamad-faris-danial-abdul-malek-497246294"]');
   await expect(linkedin).toHaveAttribute("target", "_blank");
-  const github = contact.locator('a[href="https://github.com/penyululz"]');
-  await expect(github).toHaveAttribute("target", "_blank");
 });
 
 test("text scale clamps at 130% and persists", async ({ page }) => {
@@ -94,22 +92,17 @@ test("focus stays in the panel when increase reaches its limit", async ({ page }
   await expect(page.getByRole("button", { name: "Decrease text" })).toBeFocused();
 });
 
-test("pause animations stops the marquee and the hero video", async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== "desktop", "video plays on desktop only");
+test("pause animations disables reveal transitions and persists", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  await expect(page.locator("[data-hero-video]")).toHaveAttribute("src", /hero-/);
   await openWidget(page);
   const pause = page.getByRole("button", { name: /Pause animations/ });
   await pause.click();
   await expect(pause).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("html")).toHaveClass(/\ba11y-no-motion\b/);
-  const animation = await page.locator(".marquee-track").first().evaluate((el) => getComputedStyle(el).animationName);
-  expect(animation).toBe("none");
-  await expect.poll(() => page.locator("[data-hero-video]").evaluate((v) => (v as HTMLVideoElement).paused)).toBe(true);
+  await expect(page.locator("[data-reveal]").first()).toHaveCSS("transition-duration", "0s");
   await page.reload();
   await expect(page.locator("html")).toHaveClass(/\ba11y-no-motion\b/);
-  await expect(page.locator("[data-hero-video]")).not.toHaveAttribute("src", /.+/);
 });
 
 test("respects the browser's default font size", async ({ page }, testInfo) => {

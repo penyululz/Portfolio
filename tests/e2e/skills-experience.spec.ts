@@ -5,27 +5,25 @@ const TITLES = [
   "Technical Specialist",
   "DevOps / Web Support",
   "Part-Time Lecturer",
-  "Project-Based Web Developer",
   "Technical Customer Service",
   "Computer Technician",
   "Computer Technician",
 ];
 
-test("four skill cards in spec order", async ({ page }) => {
+test("practical skills and learning topics are separate", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#skills h3")).toHaveText([
-    "Teaching & Training",
-    "Hardware & IT Support",
-    "Deployment & Systems",
-    "Software Development",
+    "PC, Lab & Equipment Support",
+    "CCTV & Networking",
+    "Customer & Technical Support",
+    "Currently Learning",
   ]);
-});
-
-test("marquee is hidden from assistive tech", async ({ page }) => {
-  await page.goto("/");
-  const rows = page.locator("[data-marquee]");
-  await expect(rows).toHaveCount(2);
-  for (const row of await rows.all()) await expect(row).toHaveAttribute("aria-hidden", "true");
+  const learning = page.locator("#skills h3", { hasText: "Currently Learning" }).locator("..");
+  for (const topic of ["Docker", "Linux", "basic C++", "basic Java"]) {
+    await expect(learning).toContainText(topic);
+  }
+  await expect(learning).not.toContainText(/HTML|CSS/);
+  await expect(page.locator("#skills")).toContainText("Basic experience with IT asset management");
 });
 
 test("no horizontal overflow at 360", async ({ page }, testInfo) => {

@@ -29,7 +29,7 @@ describe("period", () => {
 
   it("sorts roles by start date, newest first", () => {
     expect(sortRolesByStartDesc(roles).map((r) => r.id)).toEqual([
-      "ttc-ft", "microbumi", "satusky", "ttc-pt", "tiktok", "allit", "eden", "kakmira",
+      "ttc-ft", "microbumi", "satusky", "ttc-pt", "allit", "eden", "kakmira",
     ]);
   });
 

@@ -7,7 +7,7 @@ export type Period = { start: YearMonth } & (
   | { end: YearMonth }
 );
 
-export type RoleKind = "teaching" | "it" | "dev";
+export type RoleKind = "teaching" | "it";
 export interface Role {
   id: string;
   title: string;
@@ -15,22 +15,6 @@ export interface Role {
   period: Period;
   kind: RoleKind;
   highlights: string[];
-}
-
-export type ProjectMedia =
-  | { kind: "image"; src: ImageMetadata; alt: string }
-  | { kind: "icon"; icon: "music" };
-
-export interface Project {
-  id: string;
-  title: string;
-  type: string;
-  group: "featured" | "self-hosted";
-  summary: string;
-  tags: string[];
-  media: ProjectMedia;
-  href?: string;
-  aiAssisted: boolean;
 }
 
 export type DayDate = { year: number; month: number; day: number };
@@ -54,7 +38,7 @@ export interface EducationItem {
   current: boolean;
 }
 
-export type SkillIcon = "presentation" | "wrench" | "server" | "code";
+export type SkillIcon = "wrench" | "network" | "headset" | "book";
 export interface SkillCard {
   title: string;
   icon: SkillIcon;
@@ -68,10 +52,9 @@ export interface Profile {
   eyebrow: string;
   tagline: string;
   about: [string, string];
-  philosophy: string;
   email: string;
   phone: string;
   location: string;
-  links: { linkedin: string; github: string; website: string };
+  links: { linkedin: string };
   resume: { href: "/resume.pdf"; downloadName: "Mohamad-Faris-Danial-Resume-2026.pdf" };
 }

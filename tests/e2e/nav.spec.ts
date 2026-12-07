@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const NAV_LABELS = ["About", "Teaching", "Projects", "Skills", "Experience", "Credentials", "Contact"];
+const NAV_LABELS = ["About", "Skills", "Teaching", "Experience", "Credentials", "Contact"];
 
 test("desktop nav lists sections in order", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop", "desktop nav only");
@@ -12,11 +12,11 @@ test("nav link scrolls to section", async ({ page }, testInfo) => {
   await page.goto("/");
   if (testInfo.project.name === "mobile") {
     await page.getByRole("button", { name: "Open navigation menu" }).click();
-    await page.locator("#mobile-menu").getByRole("link", { name: "Projects" }).click();
+    await page.locator("#mobile-menu").getByRole("link", { name: "Skills" }).click();
   } else {
-    await page.locator('header nav[aria-label="Primary"]').getByRole("link", { name: "Projects" }).click();
+    await page.locator('header nav[aria-label="Primary"]').getByRole("link", { name: "Skills" }).click();
   }
-  await expect(page.locator("#projects")).toBeInViewport();
+  await expect(page.locator("#skills")).toBeInViewport();
 });
 
 test("resume link downloads the 2026 resume", async ({ page, request }, testInfo) => {
@@ -92,8 +92,8 @@ test.describe("without JavaScript at 360", () => {
     await expect(menu).toBeHidden();
     await page.getByRole("link", { name: "Open navigation menu" }).click();
     await expect(menu).toBeVisible();
-    await menu.getByRole("link", { name: "Projects" }).click();
-    await expect(page.locator("#projects")).toBeInViewport();
+    await menu.getByRole("link", { name: "Skills" }).click();
+    await expect(page.locator("#skills")).toBeInViewport();
     await expect(menu).toBeHidden();
   });
 });

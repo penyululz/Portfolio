@@ -39,10 +39,9 @@ export const roles: Role[] = [
     title: "DevOps / Web Support",
     org: "SatuSky",
     period: { start: { year: 2024, month: 10 }, end: { year: 2024, month: 12 } },
-    kind: "dev",
+    kind: "it",
     highlights: [
-      "Worked with Docker-based and Linux environments, helped with deployment tasks, and supported web system setup.",
-      "Investigated runtime issues and contributed to system reliability.",
+      "Helped with system setup and troubleshooting, gaining hands-on practice with Docker and Linux.",
     ],
   },
   {
@@ -52,17 +51,6 @@ export const roles: Role[] = [
     period: { start: { year: 2024, month: 1 }, end: { year: 2025, month: 12 } },
     kind: "teaching",
     highlights: LECTURER_HIGHLIGHTS,
-  },
-  {
-    id: "tiktok",
-    title: "Project-Based Web Developer",
-    org: "TikTok System Project",
-    period: { start: { year: 2023, month: 5 }, end: { year: 2023, month: 12 } },
-    kind: "dev",
-    highlights: [
-      "Built a web-based coaching and account management system for operational use.",
-      "Focused on UI structure, backend connection, and shipping a working version for daily workflow use.",
-    ],
   },
   {
     id: "allit",

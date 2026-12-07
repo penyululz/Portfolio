@@ -1,21 +1,15 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const SECTION_IDS = ["home", "about", "teaching", "projects", "skills", "experience", "credentials", "contact"];
+const SECTION_IDS = ["home", "about", "skills", "teaching", "experience", "credentials", "contact"];
 
-const AXE_CASES = ["/", "/projects/assetflow"].flatMap((path) =>
-  (["light", "dark"] as const).map((colorScheme) => ({ path, colorScheme })),
-);
-
-for (const { path, colorScheme } of AXE_CASES) {
-  test(`no serious axe violations on ${path} (${colorScheme})`, async ({ page }, testInfo) => {
+for (const colorScheme of ["light", "dark"] as const) {
+  test(`no serious axe violations on the home page (${colorScheme})`, async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "desktop", "desktop only");
     await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
-    await page.goto(path);
-    // The skills marquee is aria-hidden decoration (low-contrast watermark text), exempt under WCAG 1.4.3.
+    await page.goto("/");
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
-      .exclude("[data-marquee]")
       .analyze();
     const serious = results.violations
       .filter((v) => v.impact === "serious" || v.impact === "critical")
@@ -68,14 +62,14 @@ test("structured data", async ({ page }) => {
   const json = await page.locator('script[type="application/ld+json"]').textContent();
   const data = JSON.parse(json ?? "{}");
   expect(data["@type"]).toBe("Person");
-  expect(data.jobTitle).toBe("Lecturer & Technical Builder");
-  expect(data.sameAs).toContain("https://github.com/penyululz");
+  expect(data.jobTitle).toBe("Lecturer");
+  expect(data.sameAs).toEqual([expect.stringContaining("linkedin.com")]);
 });
 
 test("social meta is absolute", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /^https:\/\/farisdanial\.space\//);
-  await expect(page).toHaveTitle("Mohamad Faris Danial | Lecturer & Technical Builder");
+  await expect(page).toHaveTitle("Mohamad Faris Danial | Computer Hardware, IT Support & Teaching");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://farisdanial.space/");
 });
 
@@ -84,4 +78,10 @@ test("sitemap and robots served", async ({ request }) => {
   expect(await robots.text()).toContain("sitemap-index.xml");
   const sitemap = await request.get("/sitemap-index.xml");
   expect(sitemap.status()).toBe(200);
+});
+
+test("project case studies are no longer published", async ({ request }) => {
+  for (const path of ["/projects/assetflow", "/projects/melodia"]) {
+    expect((await request.get(path)).status()).toBe(404);
+  }
 });

@@ -1,7 +1,7 @@
 {
   "name": "faris-danial-portfolio-2026",
   "version": "1.0.0",
-  "description": "Portfolio of Mohamad Faris Danial, lecturer and technical builder.",
+  "description": "Portfolio of Mohamad Faris Danial, focused on computer hardware, IT support and teaching.",
   "directories": {
     "doc": "docs"
   },
@@ -32,7 +32,6 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
     "@playwright/test": "^1.64.1",
-    "ffmpeg-static": "^5.3.0",
     "sharp": "^0.35.5",
     "unpdf": "1.8.1",
     "vitest": "^5.0.5"

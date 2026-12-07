@@ -4,8 +4,8 @@ export const THEME_KEY = "theme";
 
 export const SITE = {
   url: "https://farisdanial.space",
-  title: "Mohamad Faris Danial | Lecturer & Technical Builder",
+  title: "Mohamad Faris Danial | Computer Hardware, IT Support & Teaching",
   description:
-    "Lecturer and technical builder in Malaysia. Teaching backed by hands-on IT support, server and network operations, Docker deployment and full-stack web development.",
+    "Computer hardware, customer support and IT support in Malaysia. PC and lab setup, laptop and desktop repair, CCTV, networking and teaching at Tech Terrain College.",
   themeColor: { light: "#ffffff", dark: "#050505" },
 } as const;
