@@ -11,7 +11,7 @@ export const LECTURER_HIGHLIGHTS = [
 export const roles: Role[] = [
   {
     id: "ttc-ft",
-    title: "Full-Time Lecturer",
+    title: "Contract Lecturer",
     org: "Tech Terrain College",
     period: {
       start: { year: 2026, month: 7 },

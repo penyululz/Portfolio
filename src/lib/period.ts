@@ -13,13 +13,13 @@ export function formatYearMonth(ym: YearMonth): string {
 }
 
 export function formatPeriod(p: Period): string {
-  const end = p.end === "present" ? "Present" : formatYearMonth(p.end);
-  const period = `${formatYearMonth(p.start)} – ${end}`;
-  if (p.end !== "present" || !p.contractEnd) return period;
+  const start = formatYearMonth(p.start);
+  if (p.end !== "present") return `${start} – ${formatYearMonth(p.end)}`;
+  if (!p.contractEnd) return `${start} – Present`;
 
   const { year, month, day } = p.contractEnd;
-  const contractEnd = contractDateFormat.format(Date.UTC(year, month - 1, day));
-  return `${period} · Contract ends ${contractEnd}`;
+  const end = contractDateFormat.format(Date.UTC(year, month - 1, day));
+  return `${start} – ${end}`;
 }
 
 const validMonth = (ym: YearMonth) =>

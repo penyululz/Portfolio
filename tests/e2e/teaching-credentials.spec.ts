@@ -6,9 +6,8 @@ test.beforeEach(async ({ page }) => {
 
 test("teaching lists both lecturer roles", async ({ page }) => {
   const teaching = page.locator("#teaching");
-  const fullTime = teaching.locator("[data-teaching-role]", { hasText: "Full-Time Lecturer" });
-  await expect(fullTime).toContainText("Jul 2026 – Present");
-  await expect(fullTime).toContainText("Contract ends 30 June 2027");
+  const contract = teaching.locator("[data-teaching-role]", { hasText: "Contract Lecturer" });
+  await expect(contract.getByText("Jul 2026 – 30 June 2027", { exact: true })).toBeVisible();
   const partTime = teaching.locator("[data-teaching-role]", { hasText: "Part-Time Lecturer" });
   await expect(partTime).toContainText("Jan 2024 – Dec 2025");
 });

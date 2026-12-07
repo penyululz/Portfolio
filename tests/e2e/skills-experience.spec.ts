@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const TITLES = [
-  "Full-Time Lecturer",
+  "Contract Lecturer",
   "Technical Specialist",
   "DevOps / Web Support",
   "Part-Time Lecturer",
@@ -37,8 +37,7 @@ test("timeline order and periods", async ({ page }) => {
   await page.goto("/");
   const items = page.locator("#experience ol > li");
   await expect(items.locator("h3")).toHaveText(TITLES);
-  await expect(items.first()).toContainText("Jul 2026 – Present");
-  await expect(items.first()).toContainText("Contract ends 30 June 2027");
+  await expect(items.first().getByText("Jul 2026 – 30 June 2027", { exact: true })).toBeVisible();
 });
 
 test("timeline fill reaches full at the end", async ({ page }, testInfo) => {
