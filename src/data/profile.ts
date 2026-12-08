@@ -9,7 +9,7 @@ export const profile: Profile = {
     "I teach at Tech Terrain College. My background is in setting up and repairing computers and helping customers solve technical problems.",
   about: [
     "I started with hardware repair and IT support, learning to diagnose problems, keep systems running and explain fixes clearly to the people using them.",
-    "That hands-on experience shapes how I teach: I explain a problem, show how to work through it, and give students time to practise.",
+    "At Tech Terrain College, I bring that experience into vocational IT training. I demonstrate how to diagnose a problem, then give students time to work through it themselves.",
   ],
   email: "farismalekofficial@gmail.com",
   phone: "+60 13 5858 199",

@@ -22,7 +22,8 @@ export const skillCards: SkillCard[] = [
   {
     title: "Teaching & Presentations",
     icon: "presentation",
-    summary: "Create lesson slides and classroom presentations using Microsoft PowerPoint and Canva.",
+    summary:
+      "Create lesson slides with Microsoft PowerPoint and Canva, and build classroom revision activities with Quizizz, Wordwall, and Blooket.",
   },
   {
     title: "Currently Learning",

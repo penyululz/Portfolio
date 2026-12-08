@@ -19,8 +19,11 @@ export const roles: Role[] = [
     },
     kind: "teaching",
     highlights: [
-      "Plan technical lessons and practical exercises.",
-      "Design and mark assignments, practical projects, and exams.",
+      "Teach Level 3 IT, including computer setup, hardware troubleshooting, and maintenance.",
+      "Plan hands-on sessions and prepare student worksheets for practical work on shared lab PCs.",
+      "Prepare quizzes, coursework, theory exams, and practical assessments for Level 3 IT and Level 4 Cybersecurity. Mark student work.",
+      "Track lab equipment and faults, and document hardware and software needs for practical classes.",
+      "Prepare and test reference virtual machines and compare vendor proposals for a planned 25-seat CyberLab.",
     ],
   },
   {
