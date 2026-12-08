@@ -21,9 +21,9 @@ export const roles: Role[] = [
     highlights: [
       "Teach Level 3 IT, including computer setup, hardware troubleshooting, and maintenance.",
       "Plan hands-on sessions and prepare student worksheets for practical work on shared lab PCs.",
-      "Prepare quizzes, coursework, theory exams, and practical assessments for Level 3 IT and Level 4 Cybersecurity. Mark student work.",
+      "Prepare quizzes, coursework, theory exams, and practical assessments for Level 3 IT and Level 4 Cybersecurity. Grade student work.",
       "Track lab equipment and faults, and document hardware and software needs for practical classes.",
-      "Prepare and test reference virtual machines and compare vendor proposals for a planned 25-seat CyberLab.",
+      "Set up and tested Windows and Linux practice environments for a proposed cybersecurity lab.",
     ],
   },
   {
@@ -52,7 +52,7 @@ export const roles: Role[] = [
     period: { start: { year: 2024, month: 10 }, end: { year: 2024, month: 12 } },
     kind: "it",
     highlights: [
-      "Helped with system setup and troubleshooting, gaining hands-on practice with Docker and Linux.",
+      "Gained hands-on practice with Docker and Linux through system setup and troubleshooting.",
     ],
   },
   {
@@ -63,7 +63,7 @@ export const roles: Role[] = [
     kind: "teaching",
     highlights: [
       "Taught lectures and tutorials on a part-time schedule.",
-      "Guided students through coursework and helped with academic events.",
+      "Guided students through coursework and supported academic events.",
     ],
   },
   {
@@ -73,7 +73,7 @@ export const roles: Role[] = [
     period: { start: { year: 2023, month: 1 }, end: { year: 2024, month: 9 } },
     kind: "it",
     highlights: [
-      "Helped customers troubleshoot hardware and software issues.",
+      "Guided customers through hardware and software troubleshooting.",
       "Handled installations, equipment testing, and warranty cases.",
     ],
   },
@@ -85,7 +85,7 @@ export const roles: Role[] = [
     kind: "it",
     highlights: [
       "Diagnosed and repaired PCs and carried out routine maintenance.",
-      "Helped users set up equipment and resolve software issues.",
+      "Guided users through equipment setup and software fixes.",
     ],
   },
   {

@@ -17,7 +17,7 @@ export const skillCards: SkillCard[] = [
     title: "Customer & Technical Support",
     icon: "headset",
     summary:
-      "Help customers and users troubleshoot hardware and software, explain fixes clearly, and handle equipment testing and warranty cases.",
+      "Guide users through hardware and software troubleshooting, explain fixes clearly, and handle equipment testing and warranty cases.",
   },
   {
     title: "Teaching & Presentations",

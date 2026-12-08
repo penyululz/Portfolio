@@ -13,7 +13,8 @@ test("teaching lists both lecturer roles", async ({ page }) => {
   await expect(contract).toContainText("Teach Level 3 IT");
   await expect(contract).toContainText("practical assessments for Level 3 IT and Level 4 Cybersecurity");
   await expect(contract).toContainText("Track lab equipment and faults");
-  await expect(contract).toContainText("planned 25-seat CyberLab");
+  await expect(contract).toContainText("Grade student work.");
+  await expect(contract).toContainText("Windows and Linux practice environments for a proposed cybersecurity lab");
   const partTime = teaching.locator("[data-teaching-role]", { hasText: "Part-Time Lecturer" });
   await expect(partTime).toContainText("Jan 2024 – Dec 2025");
   await expect(teaching.locator("[data-teaching-role] img")).toHaveCount(2);

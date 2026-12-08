@@ -6,7 +6,7 @@ export const profile: Profile = {
   shortName: "Faris Danial",
   eyebrow: "Computer Hardware, IT Support & Teaching",
   tagline:
-    "I teach at Tech Terrain College. My background is in setting up and repairing computers and helping customers solve technical problems.",
+    "I teach at Tech Terrain College. My background is in computer setup, hardware repair, and technical support for customers.",
   about: [
     "I started with hardware repair and IT support, learning to diagnose problems, keep systems running and explain fixes clearly to the people using them.",
     "At Tech Terrain College, I bring that experience into vocational IT training. I demonstrate how to diagnose a problem, then give students time to work through it themselves.",
