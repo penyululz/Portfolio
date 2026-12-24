@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://farisdanial.space/sitemap-index.xml
+Sitemap: https://portfolio-nine-sandy-ysts5ij3xd.vercel.app/sitemap-index.xml

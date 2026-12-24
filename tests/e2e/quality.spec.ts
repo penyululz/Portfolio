@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { SITE } from "../../src/site.config";
 
 const SECTION_IDS = ["home", "about", "skills", "teaching", "projects", "experience", "credentials", "contact"];
 
@@ -120,14 +121,14 @@ test("structured data", async ({ page }) => {
 
 test("social meta is absolute", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /^https:\/\/farisdanial\.space\//);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", `${SITE.url}/og-image.png`);
   await expect(page).toHaveTitle("Mohamad Faris Danial | Computer Hardware, IT Support & Teaching");
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://farisdanial.space/");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${SITE.url}/`);
 });
 
 test("sitemap and robots served", async ({ request }) => {
   const robots = await request.get("/robots.txt");
-  expect(await robots.text()).toContain("sitemap-index.xml");
+  expect(await robots.text()).toContain(`Sitemap: ${SITE.url}/sitemap-index.xml`);
   const sitemap = await request.get("/sitemap-index.xml");
   expect(sitemap.status()).toBe(200);
 });

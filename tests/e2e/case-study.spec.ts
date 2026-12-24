@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { SITE } from "../../src/site.config";
 
 const PATH = "/projects/assetflow/";
 
@@ -9,7 +10,7 @@ test("the project card opens the AssetFlow case study", async ({ page }) => {
   await expect(page).toHaveURL(/\/projects\/assetflow\/$/);
   await expect(page.locator("h1")).toHaveText("AssetFlow");
   await expect(page).toHaveTitle("AssetFlow case study | Mohamad Faris Danial");
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://farisdanial.space${PATH}`);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${SITE.url}${PATH}`);
 });
 
 test("links go to the website and the Community source only", async ({ page }) => {

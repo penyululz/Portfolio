@@ -46,4 +46,4 @@ Several certificate PDFs print the owner's national IC number. **Never copy a ce
 
 ## Deploying
 
-Deploy `dist/` to Vercel (`vercel.json` sets security headers, including a Content Security Policy, and long-lived caching for `/_astro/*`). The canonical URL is `https://farisdanial.space`, set in `astro.config.mjs` and `src/site.config.ts`.
+Deploy `dist/` to Vercel (`vercel.json` sets security headers, including a Content Security Policy, and long-lived caching for `/_astro/*`). The canonical URL is `https://portfolio-nine-sandy-ysts5ij3xd.vercel.app`, set in `astro.config.mjs`, `src/site.config.ts` and `public/robots.txt`.
