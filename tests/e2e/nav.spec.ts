@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const NAV_LABELS = ["About", "Skills", "Teaching", "Experience", "Credentials", "Contact"];
+const NAV_LABELS = ["About", "Skills", "Teaching", "Projects", "Experience", "Credentials", "Contact"];
 
 test("desktop nav lists sections in order", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop", "desktop nav only");
@@ -10,6 +10,19 @@ test("desktop nav lists sections in order", async ({ page }, testInfo) => {
   for (const control of await controls.all()) {
     await expect(control).toHaveCSS("height", "44px");
     await expect(control).toHaveCSS("border-radius", "12px");
+  }
+});
+
+test("desktop header fits at 1024px with text at 130%", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "desktop nav only");
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.addInitScript(() =>
+    localStorage.setItem("portfolio-accessibility-settings", JSON.stringify({ textScale: 1.3 })),
+  );
+  await page.goto("/");
+  for (const control of await page.locator("header a:visible, header button:visible").all()) {
+    const box = await control.boundingBox();
+    expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(1024);
   }
 });
 

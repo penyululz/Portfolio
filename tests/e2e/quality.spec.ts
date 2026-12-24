@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const SECTION_IDS = ["home", "about", "skills", "teaching", "experience", "credentials", "contact"];
+const SECTION_IDS = ["home", "about", "skills", "teaching", "projects", "experience", "credentials", "contact"];
 
 for (const colorScheme of ["light", "dark"] as const) {
   test(`no serious axe violations on the home page (${colorScheme})`, async ({ page }, testInfo) => {
@@ -132,8 +132,6 @@ test("sitemap and robots served", async ({ request }) => {
   expect(sitemap.status()).toBe(200);
 });
 
-test("project case studies are no longer published", async ({ request }) => {
-  for (const path of ["/projects/assetflow", "/projects/melodia"]) {
-    expect((await request.get(path)).status()).toBe(404);
-  }
+test("the Melodia case study is no longer published", async ({ request }) => {
+  expect((await request.get("/projects/melodia")).status()).toBe(404);
 });

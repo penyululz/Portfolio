@@ -3,6 +3,7 @@ import { profile } from "../../src/data/profile";
 import { roles } from "../../src/data/experience";
 import { credentials } from "../../src/data/credentials";
 import { education } from "../../src/data/education";
+import { assetflow } from "../../src/data/assetflow";
 import { isValidPeriod } from "../../src/lib/period";
 
 const NRIC = /\b\d{6}-?\d{2}-?\d{4}\b/;
@@ -20,7 +21,7 @@ describe("content", () => {
   });
 
   it("every external link is https", () => {
-    const hrefs = Object.values(profile.links);
+    const hrefs = [...Object.values(profile.links), ...Object.values(assetflow.links)];
     for (const href of hrefs) expect(href.startsWith("https://"), href).toBe(true);
   });
 
@@ -29,7 +30,7 @@ describe("content", () => {
   });
 
   it("contains no national IC number", () => {
-    expect(JSON.stringify({ profile, roles, credentials, education })).not.toMatch(NRIC);
+    expect(JSON.stringify({ profile, roles, credentials, education, assetflow })).not.toMatch(NRIC);
   });
 
 });

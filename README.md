@@ -1,6 +1,6 @@
 # Mohamad Faris Danial — Portfolio 2026
 
-Single-page portfolio covering Faris's work in computer hardware, customer and technical support, and teaching at Tech Terrain College. Built with Astro and Tailwind CSS 4.
+Portfolio covering Faris's work in computer hardware, customer and technical support, and teaching at Tech Terrain College, with a case study of his AssetFlow project at `/projects/assetflow/`. Built with Astro and Tailwind CSS 4.
 
 
 ## Requirements
@@ -36,6 +36,7 @@ Most portfolio copy lives in typed data modules.
 | `src/data/experience.ts` | Roles, periods and highlights (timeline and teaching section) |
 | `src/data/skills.ts` | Practical skills and learning topics |
 | `src/data/education.ts`, `src/data/credentials.ts` | Education and certificates |
+| `src/data/assetflow.ts` | AssetFlow project card and case study |
 
 Astro optimises the portrait, backgrounds and badges in `src/assets/` at build time. The downloadable portfolio resume is maintained separately in `public/resume.pdf`.
 

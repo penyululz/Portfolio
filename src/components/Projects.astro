@@ -1,0 +1,46 @@
+---
+import { Image } from "astro:assets";
+import { ArrowRight, ArrowUpRight } from "@lucide/astro";
+import SectionHeading from "./SectionHeading.astro";
+import { assetflow } from "../data/assetflow";
+---
+
+<section id="projects" class="section">
+  <div class="site-container">
+    <SectionHeading lead="SELECTED" accent="PROJECT" class="mb-8 sm:mb-12" />
+
+    <article
+      class="grid min-w-0 overflow-hidden rounded-panel border border-zinc-200 bg-white lg:grid-cols-2 lg:items-center dark:border-zinc-800 dark:bg-zinc-900"
+    >
+      <Image
+        src={assetflow.screenshot.src}
+        alt={assetflow.screenshot.alt}
+        widths={[640, 960, 1280]}
+        sizes="(min-width: 1280px) 38rem, (min-width: 1024px) 50vw, 100vw"
+        class="h-auto w-full"
+      />
+      <div class="min-w-0 p-4 sm:p-8">
+        <h3 class="text-xl leading-tight font-semibold text-zinc-950 sm:text-2xl dark:text-white">{assetflow.name}</h3>
+        <p class="mt-2 max-w-[65ch] text-base leading-relaxed text-zinc-800 dark:text-zinc-200">{assetflow.card}</p>
+        <div class="mt-6 flex flex-wrap items-stretch gap-3">
+          <a
+            href={assetflow.href}
+            class="action-primary tap-target inline-flex items-center gap-2 rounded-card px-4 py-3 text-base font-semibold whitespace-nowrap"
+          >
+            Read the case study
+            <ArrowRight class="h-4 w-4 shrink-0" aria-hidden="true" />
+          </a>
+          <a
+            href={assetflow.links.website}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="action-neutral tap-target inline-flex items-center gap-2 rounded-card px-4 py-3 text-base font-semibold whitespace-nowrap"
+          >
+            Visit website
+            <ArrowUpRight class="h-4 w-4 shrink-0" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

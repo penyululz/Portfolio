@@ -2,7 +2,13 @@
 import "../styles/global.css";
 import { SITE } from "../site.config";
 import { profile } from "../data/profile";
-const { title, description } = SITE;
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = SITE.title, description = SITE.description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
 const ogImage = `${SITE.url}/og-image.png`;
 const ogImageAlt = "Portfolio preview for Mohamad Faris Danial";
